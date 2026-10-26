@@ -1,0 +1,19 @@
+Field	Type	Null	Key	Default	Extra
+deleted_at	datetime	YES		NULL	
+Db	Name	Type	Definer	Modified	Created	Security_type	Comment	character_set_client	collation_connection	Database Collation
+db_test	sp_soft_delete_user	PROCEDURE	root@localhost	2026-10-07 15:04:42	2026-10-07 15:04:42	DEFINER		utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_ai_ci
+Trigger	Event	Table	Statement	Timing	Created	sql_mode	Definer	character_set_client	collation_connection	Database Collation
+trg_users_after_insert	INSERT	tb_users	BEGIN\n INSERT INTO tb_logs(table_name,table_operation,db_user,db_role,operation_description,operation_date,operation_status)\n VALUES('tb_users','Create',USER(),COALESCE(NULLIF(CURRENT_ROLE(),'NONE'),'NONE'),CONCAT('Usuario creado. ID=', NEW.ID, ', nick=',NEW.nick),CURRENT_TIMESTAMP,b'1');\nEND	AFTER	2026-10-07 15:04:39.07	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION	root@localhost	utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_ai_ci
+trg_users_after_update	UPDATE	tb_users	BEGIN\n INSERT INTO tb_logs(table_name,table_operation,db_user,db_role,operation_description,operation_date,operation_status)\n VALUES('tb_users','Update',USER(),COALESCE(NULLIF(CURRENT_ROLE(),'NONE'),'NONE'),CONCAT('Usuario actualizado. ID=',NEW.ID, ', deleted_at=',COALESCE(CAST(NEW.deleted_at AS CHAR),'NULL')),CURRENT_TIMESTAMP,b'1');\nEND	AFTER	2026-10-07 15:04:39.09	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION	root@localhost	utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_ai_ci
+trg_users_after_delete	DELETE	tb_users	BEGIN\n INSERT INTO tb_logs(table_name,table_operation,db_user,db_role,operation_description,operation_date,operation_status)\n VALUES('tb_users','Delete',USER(),COALESCE(NULLIF(CURRENT_ROLE(),'NONE'),'NONE'),CONCAT('Usuario eliminado. ID=',OLD.ID),CURRENT_TIMESTAMP,b'1');\nEND	AFTER	2026-10-07 15:04:39.13	ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION	root@localhost	utf8mb4	utf8mb4_0900_ai_ci	utf8mb4_0900_ai_ci
+View	Create View	character_set_client	collation_connection
+vw_users_active	CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY INVOKER VIEW `vw_users_active` AS select `tb_users`.`ID` AS `user_id`,`tb_users`.`email` AS `email`,`tb_users`.`nickname` AS `nickname`,`tb_users`.`creation_date` AS `creation_date`,`tb_users`.`last_update` AS `last_update`,`tb_users`.`last_login` AS `last_login` from `tb_users` where (`tb_users`.`deleted_at` is null)	utf8mb4	utf8mb4_0900_ai_ci
+total_usuarios	usuarios_activos	usuarios_eliminados_logicamente
+6	6	0
+user_id	email	nickname	creation_date
+1	luis.david@example.test	luis.david	2026-10-07 14:34:38
+2	marco.ramirez@example.test	marco.ramirez	2026-10-07 14:34:38
+3	ivan.ojeda@example.test	ivan.ojeda	2026-10-07 14:34:38
+4	alan.cruz@example.test	alan.cruz	2026-10-07 14:34:38
+5	jose.luis@example.test	jose.luis	2026-10-07 14:34:38
+6	ivan.macin@example.test	ivan.macin	2026-10-07 14:34:38

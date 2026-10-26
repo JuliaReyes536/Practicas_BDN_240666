@@ -1,0 +1,46 @@
+OK Scripts/00_base.sql
+OK Scripts/01_migracion.sql
+OK Scripts/02_categorias.sql
+OK Scripts/03_auditoria.sql
+OK Scripts/04_autoria_bitacora.sql
+OK Scripts/Orders_Purchases/00_precheck.sql
+OK Scripts/Orders_Purchases/01_create_orders.sql
+OK Scripts/Orders_Purchases/02_create_order_details.sql
+OK Scripts/Orders_Purchases/03_create_purchases.sql
+OK Scripts/Orders_Purchases/04_create_payments.sql
+OK Scripts/Orders_Purchases/06_create_audit_triggers.sql
+OK Scripts/Orders_Purchases/07_create_views.sql
+OK Scripts/Soft_Delete/01_add_deleted_at.sql
+OK Scripts/Soft_Delete/03_create_soft_delete_procedure.sql
+OK Scripts/Soft_Delete/04_create_active_users_view.sql
+OK Scripts/Views/vw_auditoria.sql
+OK Scripts/Views/vw_product_category_summary.sql
+OK Scripts/Views/vw_product_category_trace.sql
+OK Scripts/Views/vw_total_products_by_category.sql
+OK Scripts/Views/vw_trazabilidad.sql
+OK Scripts/Views/vw_trazabilidad_categorias.sql
+OK Scripts/remote_users_privileges_creation.sql
+OK Scripts/Soft_Delete/06_productos.sql
+OK Scripts/Orders_Purchases/05_verify.sql
+OK Scripts/Orders_Purchases/08_verify_audit_views.sql
+OK Scripts/Soft_Delete/05_verify.sql
+OK Querys/consulta_de_verificacion.sql
+OK Querys/probar_operaciones_rollback.sql
+OK ../Practica02/scripts/remote_users_privileges_creation_7A.sql
+OK ../Practica02/scripts/remote_users_privileges_creation_7B.sql
+OK ../Practica03/scripts/remote_users_privileges_creation_7A.sql
+OK ../Practica03/scripts/remote_users_privileges_creation_7B.sql
+OK ../Practica02/queries/consultas_verificacion.sql
+OK ../Practica03/queries/consultas_verificacion.sql
+5000 productos: 45000 campos coinciden exactamente con el CSV original.
+consulta_de_verificacion.sql: ejecutado sin errores; comprobaciones *_ok = 1.
+probar_operaciones_rollback.sql: ejecutado sin errores; comprobaciones *_ok = 1.
+Verificaciones modulares y procedimientos de baja/restauracion de productos: sin errores.
+Claves foraneas, unicidad y restricciones de importes: rechazan datos invalidos.
+luis.david: login, rol super_admin y permisos comprobados.
+marco.ramirez: login, rol admin y permisos comprobados.
+ivan.ojeda: login, rol support y permisos comprobados.
+alan.cruz: login, rol saler y permisos comprobados.
+jose.luis: login, rol saler y permisos comprobados.
+ivan.macin: login, rol unregistered y permisos comprobados.
+Cuentas, contrasenas y contadores persistentes conservados.

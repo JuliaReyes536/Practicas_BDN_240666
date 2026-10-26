@@ -1,0 +1,86 @@
+table_name	table_operation	usuario_conexion	cuenta_mysql	roles_registrados	origen_del_rol	operaciones
+tb_categories	Create	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	4
+tb_product_categories	Create	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	5000
+tb_products	Create	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	5000
+tb_users	Create	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	6
+ID	SKU	name	inserted_by	db_account	roles	role_source	log_id	operation_date
+8	AUD-EDI-00008-L752	Edifier Bocina portátil Essential L752 Plus	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	7	2026-10-07 14:35:30
+9	ENE-DUR-00009-U892	Duracell Regulador de voltaje Select U892 600 VA	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	8	2026-10-07 14:35:30
+10	AUD-SON-00010-Y163	Sony Barra de sonido Smart Y163 2.1	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	9	2026-10-07 14:35:30
+11	ALM-WES-00011-X202	Western Digital Memoria USB Smart X202 32 GB	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	10	2026-10-07 14:35:30
+12	ACC-GEN-00012-L455	Genius Webcam Advance L455 1080p	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	11	2026-10-07 14:35:30
+13	ENE-ENE-00013-T983	Energizer Regulador de voltaje Max T983 1000 VA	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	12	2026-10-07 14:35:30
+14	HOG-OST-00014-U616	Oster Freidora de aire Prime U616 3.5 L	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	13	2026-10-07 14:35:30
+15	RED-D-L-00015-K880	D-Link Router Wi-Fi Ultra K880 AC1200	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	14	2026-10-07 14:35:30
+16	MOV-OPP-00016-K826	OPPO Smartphone Pro K826 256 GB	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	15	2026-10-07 14:35:30
+17	ACC-BAS-00017-V928	Baseus Webcam Connect V928 1080p	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	16	2026-10-07 14:35:30
+18	RED-LIN-00018-Q239	Linksys Punto de acceso Select Q239 Pro	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	17	2026-10-07 14:35:30
+19	HOG-BLA-00019-J597	Black+Decker Aspiradora Prime J597 Power	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	18	2026-10-07 14:35:30
+20	ALM-SAN-00020-R474	SanDisk Memoria USB Advance R474 64 GB	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	19	2026-10-07 14:35:30
+21	ALM-KIN-00021-H576	Kingston Disco duro externo Prime H576 2 TB	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	20	2026-10-07 14:35:30
+22	ACC-BEL-00022-G934	Belkin Webcam Max G934 720p	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	21	2026-10-07 14:35:30
+23	ENE-DUR-00023-Q391	Duracell No-break UPS Prime Q391 600 VA	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	22	2026-10-07 14:35:30
+24	ALM-CRU-00024-X502	Crucial Unidad SSD Pro X502 2 TB	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	23	2026-10-07 14:35:30
+25	ENE-KOB-00025-P753	Koblenz Multicontacto Advance P753 6 salidas	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	24	2026-10-07 14:35:30
+26	GAM-COR-00026-X993	Corsair Mouse gaming Essential X993 Elite	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	25	2026-10-07 14:35:30
+27	ACC-XIA-00027-B445	Xiaomi Cable USB-C Pro B445 1.5 m	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	26	2026-10-07 14:35:30
+28	OFI-LOG-00028-D837	Logitech Trituradora de papel Select D837 12 hojas	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	27	2026-10-07 14:35:30
+29	ACC-BAS-00029-X473	Baseus Cable USB-C Smart X473 1 m	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	28	2026-10-07 14:35:30
+30	RED-TP--00030-K823	TP-Link Router Wi-Fi Select K823 AC1200	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	29	2026-10-07 14:35:30
+31	AUD-JBL-00031-G362	JBL Bocina portátil Prime G362 Plus	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	30	2026-10-07 14:35:30
+32	RED-TP--00032-Y288	TP-Link Switch de red Advance Y288 5 puertos	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	31	2026-10-07 14:35:30
+ID	nickname	rol_aplicacion	inserted_by	db_account	roles_autor	role_source	log_id	operation_date
+1	luis.david	super_admin	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	1	2026-10-07 14:34:38
+2	marco.ramirez	admin	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	2	2026-10-07 14:34:38
+3	ivan.ojeda	support	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	3	2026-10-07 14:34:38
+4	alan.cruz	saler	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	4	2026-10-07 14:34:38
+5	jose.luis	saler	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	5	2026-10-07 14:34:38
+6	ivan.macin	unregistered	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	6	2026-10-07 14:34:38
+product_id	SKU	category_id	categoria	inserted_by	db_account	roles_autor	role_source	updated_by	update_roles	fecha_registro	last_update_date
+8	AUD-EDI-00008-L752	5	Electrónica	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+9	ENE-DUR-00009-U892	6	Hogar	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+10	AUD-SON-00010-Y163	7	Oficina	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+11	ALM-WES-00011-X202	8	Cuidado personal	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+12	ACC-GEN-00012-L455	5	Electrónica	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+13	ENE-ENE-00013-T983	6	Hogar	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+14	HOG-OST-00014-U616	7	Oficina	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+15	RED-D-L-00015-K880	8	Cuidado personal	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+16	MOV-OPP-00016-K826	5	Electrónica	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+17	ACC-BAS-00017-V928	6	Hogar	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+18	RED-LIN-00018-Q239	7	Oficina	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+19	HOG-BLA-00019-J597	8	Cuidado personal	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+20	ALM-SAN-00020-R474	5	Electrónica	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+21	ALM-KIN-00021-H576	6	Hogar	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+22	ACC-BEL-00022-G934	7	Oficina	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+23	ENE-DUR-00023-Q391	8	Cuidado personal	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+24	ALM-CRU-00024-X502	5	Electrónica	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+25	ENE-KOB-00025-P753	6	Hogar	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+26	GAM-COR-00026-X993	7	Oficina	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+27	ACC-XIA-00027-B445	8	Cuidado personal	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+28	OFI-LOG-00028-D837	5	Electrónica	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+29	ACC-BAS-00029-X473	6	Hogar	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+30	RED-TP--00030-K823	7	Oficina	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+31	AUD-JBL-00031-G362	8	Cuidado personal	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+32	RED-TP--00032-Y288	5	Electrónica	root@localhost	NULL	NONE	LEGACY_UNSPECIFIED	NULL	NULL	2026-10-07 14:35:31	NULL
+usuario	host	roles_asignados_actuales
+alan.cruz	%	saler@%
+ivan.macin	%	unregistered@%
+ivan.ojeda	%	support@%
+jose.luis	%	saler@%
+luis.david	%	super_admin@%
+marco.ramirez	%	admin@%
+USER	HOST	DEFAULT_ROLE_USER	DEFAULT_ROLE_HOST
+alan.cruz	%	saler	%
+ivan.macin	%	unregistered	%
+ivan.ojeda	%	support	%
+jose.luis	%	saler	%
+luis.david	%	super_admin	%
+marco.ramirez	%	admin	%
+productos_sin_autor_ok
+1
+usuarios_sin_autor_ok
+1
+relaciones_sin_autor_ok
+1
+entidades_historicas_identificadas_ok
+1

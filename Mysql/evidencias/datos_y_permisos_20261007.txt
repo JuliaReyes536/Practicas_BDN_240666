@@ -1,0 +1,12 @@
+5000 productos: 45000 campos coinciden exactamente con el CSV original.
+consulta_de_verificacion.sql: ejecutado sin errores; comprobaciones *_ok = 1.
+probar_operaciones_rollback.sql: ejecutado sin errores; comprobaciones *_ok = 1.
+Verificaciones modulares y procedimientos de baja/restauracion de productos: sin errores.
+Claves foraneas, unicidad y restricciones de importes: rechazan datos invalidos.
+luis.david: login, rol super_admin y permisos comprobados.
+marco.ramirez: login, rol admin y permisos comprobados.
+ivan.ojeda: login, rol support y permisos comprobados.
+alan.cruz: login, rol saler y permisos comprobados.
+jose.luis: login, rol saler y permisos comprobados.
+ivan.macin: login, rol unregistered y permisos comprobados.
+Autoria y roles de cada cuenta, creador/modificador y proteccion de bitacora: comprobados con operaciones revertidas.

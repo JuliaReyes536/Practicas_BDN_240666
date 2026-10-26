@@ -1,0 +1,18 @@
+TRIGGER_NAME	EVENT_OBJECT_TABLE	ACTION_TIMING	EVENT_MANIPULATION
+trg_order_details_after_insert	tb_order_details	AFTER	INSERT
+trg_order_details_after_update	tb_order_details	AFTER	UPDATE
+trg_order_details_after_delete	tb_order_details	AFTER	DELETE
+trg_orders_after_insert	tb_orders	AFTER	INSERT
+trg_orders_after_update	tb_orders	AFTER	UPDATE
+trg_orders_after_delete	tb_orders	AFTER	DELETE
+trg_payments_after_insert	tb_payments	AFTER	INSERT
+trg_payments_after_update	tb_payments	AFTER	UPDATE
+trg_payments_after_delete	tb_payments	AFTER	DELETE
+trg_purchases_after_insert	tb_purchases	AFTER	INSERT
+trg_purchases_after_update	tb_purchases	AFTER	UPDATE
+trg_purchases_after_delete	tb_purchases	AFTER	DELETE
+view_name
+vw_order_details
+vw_orders_summary
+vw_payments_detail
+vw_purchases_summary

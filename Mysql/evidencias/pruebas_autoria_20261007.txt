@@ -1,0 +1,15 @@
+{"tipo":"sesion","usuario":"alan.cruz@localhost","rol_activo":"`saler`@`%`"}
+{"tipo":"evento","roles":"saler@%","cuenta":"alan.cruz@%","origen":"ASSIGNED_ROLES_AT_EVENT","entidad":5028,"usuario":"alan.cruz@localhost"}
+{"tipo":"sesion","usuario":"jose.luis@localhost","rol_activo":"`saler`@`%`"}
+{"tipo":"evento","roles":"saler@%","cuenta":"jose.luis@%","origen":"ASSIGNED_ROLES_AT_EVENT","entidad":5029,"usuario":"jose.luis@localhost"}
+{"tipo":"sesion","usuario":"ivan.ojeda@localhost","rol_activo":"`support`@`%`"}
+{"tipo":"relacion","creador":"ivan.ojeda@localhost","modificador":"ivan.ojeda@localhost","creador_log_ok":true}
+{"tipo":"evento","roles":"support@%","cuenta":"ivan.ojeda@%","origen":"ASSIGNED_ROLES_AT_EVENT","entidad":8,"usuario":"ivan.ojeda@localhost"}
+{"tipo":"sesion","usuario":"marco.ramirez@localhost","rol_activo":"`admin`@`%`"}
+{"tipo":"evento","roles":"admin@%","cuenta":"marco.ramirez@%","origen":"ASSIGNED_ROLES_AT_EVENT","entidad":9,"usuario":"marco.ramirez@localhost"}
+{"tipo":"protegido","roles":"admin@%","usuario":"marco.ramirez@localhost"}
+{"tipo":"sesion","usuario":"luis.david@localhost","rol_activo":"`super_admin`@`%`"}
+{"tipo":"evento","roles":"super_admin@%","cuenta":"luis.david@%","origen":"ASSIGNED_ROLES_AT_EVENT","entidad":10,"usuario":"luis.david@localhost"}
+{"tipo":"protegido","roles":"super_admin@%","usuario":"luis.david@localhost"}
+{"tipo":"root","roles":"SIN_ROL_ASIGNADO","cuenta":"root@localhost","usuario":"root@localhost"}
+OK: identidad, cuenta, roles asignados, creador separado de modificador y proteccion de autoria. Pruebas revertidas; bitacora historica conservada.

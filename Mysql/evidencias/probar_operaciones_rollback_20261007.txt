@@ -1,0 +1,26 @@
+line_total_ok
+1
+saldo_ok
+1
+baja_orden_ok
+1
+baja_usuario_ok
+1
+table_name	table_operation	eventos
+tb_order_details	Create	1
+tb_order_details	Update	1
+tb_order_details	Delete	1
+tb_orders	Create	1
+tb_orders	Update	1
+tb_orders	Delete	1
+tb_payments	Create	2
+tb_payments	Update	1
+tb_payments	Delete	2
+tb_purchases	Create	1
+tb_purchases	Update	1
+tb_purchases	Delete	1
+tb_users	Update	1
+entidades_comercio_auditadas_ok
+1
+pruebas_revertidas_ok
+1

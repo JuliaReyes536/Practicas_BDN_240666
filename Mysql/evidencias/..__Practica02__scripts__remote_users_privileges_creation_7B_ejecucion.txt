@@ -1,0 +1,9 @@
+mensaje
+Los usuarios y privilegios han sido creados correctamente
+nickname	rol
+alan.cruz	saler
+ivan.macin	unregistered
+ivan.ojeda	support
+jose.luis	saler
+luis.david	super_admin
+marco.ramirez	admin

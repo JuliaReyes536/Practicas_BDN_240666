@@ -1,0 +1,24 @@
+base_actual
+db_test
+TABLE_NAME	COLUMN_NAME	COLUMN_TYPE	IS_NULLABLE	COLUMN_KEY
+tb_logs	ID	int	NO	PRI
+tb_logs	table_name	varchar(100)	NO	
+tb_logs	table_operation	enum('Create','Read','Update','Delete')	NO	
+tb_logs	db_user	varchar(80)	NO	
+tb_logs	operation_description	text	NO	
+tb_logs	operation_date	datetime	NO	
+tb_logs	operation_status	bit(1)	YES	
+tb_logs	db_role	text	YES	
+tb_products	ID	int unsigned	NO	PRI
+tb_products	SKU	varchar(50)	NO	UNI
+tb_products	name	varchar(250)	NO	
+tb_products	current_price	decimal(10,2)	NO	
+tb_products	current_stock	int unsigned	NO	
+tb_products	status	bit(1)	YES	
+tb_users	ID	int	NO	PRI
+tb_users	deleted_at	datetime	YES	
+TABLE_NAME
+tb_order_details
+tb_orders
+tb_payments
+tb_purchases

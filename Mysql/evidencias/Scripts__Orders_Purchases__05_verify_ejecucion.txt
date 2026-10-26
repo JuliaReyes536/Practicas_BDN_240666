@@ -1,0 +1,75 @@
+TABLE_NAME	ENGINE	TABLE_COLLATION
+tb_order_details	InnoDB	utf8mb4_unicode_ci
+tb_orders	InnoDB	utf8mb4_unicode_ci
+tb_payments	InnoDB	utf8mb4_unicode_ci
+tb_purchases	InnoDB	utf8mb4_unicode_ci
+TABLE_NAME	COLUMN_NAME	COLUMN_TYPE	IS_NULLABLE	COLUMN_KEY	EXTRA
+tb_order_details	ID	bigint unsigned	NO	PRI	auto_increment
+tb_order_details	order_id	bigint unsigned	NO	MUL	
+tb_order_details	product_id	int unsigned	NO	MUL	
+tb_order_details	product_sku	varchar(80)	NO		
+tb_order_details	product_name	varchar(255)	NO		
+tb_order_details	quantity	int unsigned	NO		
+tb_order_details	unit_price	decimal(10,2)	NO		
+tb_order_details	line_total	decimal(12,2)	YES		STORED GENERATED
+tb_order_details	created_at	datetime	NO		DEFAULT_GENERATED
+tb_orders	ID	bigint unsigned	NO	PRI	auto_increment
+tb_orders	order_number	varchar(32)	NO	UNI	
+tb_orders	user_id	int	NO	MUL	
+tb_orders	ordered_at	datetime	NO		DEFAULT_GENERATED
+tb_orders	order_status	enum('pending','confirmed','processing','shipped','delivered','cancelled')	NO	MUL	
+tb_orders	shipping_status	enum('pending','preparing','shipped','delivered','returned','not_applicable')	NO	MUL	
+tb_orders	recipient_name	varchar(150)	NO		
+tb_orders	recipient_phone	varchar(30)	NO		
+tb_orders	address_line	varchar(220)	NO		
+tb_orders	neighborhood	varchar(120)	NO		
+tb_orders	city	varchar(120)	NO		
+tb_orders	state_region	varchar(120)	NO		
+tb_orders	postal_code	varchar(12)	NO		
+tb_orders	country_code	char(2)	NO		
+tb_orders	subtotal	decimal(12,2)	NO		
+tb_orders	shipping_cost	decimal(12,2)	NO		
+tb_orders	total_amount	decimal(12,2)	NO		
+tb_orders	notes	varchar(500)	YES		
+tb_orders	deleted_at	datetime	YES		
+tb_orders	created_at	datetime	NO		DEFAULT_GENERATED
+tb_orders	updated_at	datetime	NO		DEFAULT_GENERATED on update CURRENT_TIMESTAMP
+tb_payments	ID	bigint unsigned	NO	PRI	auto_increment
+tb_payments	order_id	bigint unsigned	NO	MUL	
+tb_payments	user_id	int	NO	MUL	
+tb_payments	payment_method	enum('cash','card','bank_transfer','digital_wallet','other')	NO		
+tb_payments	payment_type	enum('one_time','deposit','installment','refund')	NO		
+tb_payments	payment_status	enum('pending','authorized','paid','failed','refunded')	NO	MUL	
+tb_payments	amount	decimal(12,2)	NO		
+tb_payments	payment_reference	varchar(120)	YES	MUL	
+tb_payments	paid_at	datetime	YES		
+tb_payments	created_at	datetime	NO		DEFAULT_GENERATED
+tb_payments	updated_at	datetime	NO		DEFAULT_GENERATED on update CURRENT_TIMESTAMP
+tb_purchases	ID	bigint unsigned	NO	PRI	auto_increment
+tb_purchases	purchase_number	varchar(32)	NO	UNI	
+tb_purchases	order_id	bigint unsigned	NO	UNI	
+tb_purchases	purchased_at	datetime	NO	MUL	DEFAULT_GENERATED
+tb_purchases	purchase_status	enum('completed','refunded','disputed')	NO		
+tb_purchases	amount	decimal(12,2)	NO		
+tb_purchases	created_at	datetime	NO		DEFAULT_GENERATED
+TABLE_NAME	CONSTRAINT_NAME	CONSTRAINT_TYPE
+tb_order_details	chk_tb_order_details_quantity	CHECK
+tb_order_details	chk_tb_order_details_unit_price	CHECK
+tb_order_details	fk_tb_order_details_order	FOREIGN KEY
+tb_order_details	fk_tb_order_details_product	FOREIGN KEY
+tb_order_details	PRIMARY	PRIMARY KEY
+tb_order_details	uq_tb_order_details_order_product	UNIQUE
+tb_orders	chk_tb_orders_amounts	CHECK
+tb_orders	chk_tb_orders_soft_delete	CHECK
+tb_orders	fk_tb_orders_user	FOREIGN KEY
+tb_orders	PRIMARY	PRIMARY KEY
+tb_orders	uq_tb_orders_order_number	UNIQUE
+tb_payments	chk_tb_payments_amount	CHECK
+tb_payments	fk_tb_payments_order	FOREIGN KEY
+tb_payments	fk_tb_payments_user	FOREIGN KEY
+tb_payments	PRIMARY	PRIMARY KEY
+tb_purchases	chk_tb_purchases_amount	CHECK
+tb_purchases	fk_tb_purchases_order	FOREIGN KEY
+tb_purchases	PRIMARY	PRIMARY KEY
+tb_purchases	uq_tb_purchases_order	UNIQUE
+tb_purchases	uq_tb_purchases_purchase_number	UNIQUE

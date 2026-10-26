@@ -1,0 +1,2 @@
+resultado
+tb_users.deleted_at ya existe; sin cambios
