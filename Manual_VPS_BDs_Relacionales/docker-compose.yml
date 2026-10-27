@@ -1,0 +1,87 @@
+name: matricula240666
+
+services:
+  postgres:
+    image: postgres:18.6
+    container_name: postgres240666
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-db_test}
+      POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "40666:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    networks: [db_network]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+
+  mysql:
+    image: mysql:8.4
+    container_name: mysql240666
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-db_test}
+      MYSQL_USER: ${MYSQL_USER:?Set MYSQL_USER in .env}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+    ports:
+      - "40667:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    networks: [db_network]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -p\"$${MYSQL_ROOT_PASSWORD}\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+
+  pgadmin:
+    image: dpage/pgadmin4:9.18
+    container_name: pgadmin240666
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:?Set PGADMIN_DEFAULT_EMAIL in .env}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?Set PGADMIN_DEFAULT_PASSWORD in .env}
+    ports:
+      - "40668:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    networks: [db_network]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  phpmyadmin:
+    image: phpmyadmin:5.2.3-apache
+    container_name: phpmyadmin240666
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mysql
+      PMA_PORT: 3306
+      UPLOAD_LIMIT: 128M
+    ports:
+      - "40669:80"
+    networks: [db_network]
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+    name: matricula240666_postgres_data
+  mysql_data:
+    name: matricula240666_mysql_data
+  pgadmin_data:
+    name: matricula240666_pgadmin_data
+
+networks:
+  db_network:
+    name: matricula240666_network
+    driver: bridge
