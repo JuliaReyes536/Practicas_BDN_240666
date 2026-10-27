@@ -4,7 +4,7 @@
 
 | Dato | Valor |
 |---|---|
-| Estudiante | Julia Reyes |
+| Estudiante | Luis Flores |
 | Matrícula | 240666 |
 | Grupo | 7A |
 | Asignatura | Bases de Datos en la Nube · Optativa I |
