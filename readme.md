@@ -1,9 +1,58 @@
-# Practicas BDN - Luis David 240666
+# Congreso NEXT UTXJ 2026 - Luis David 240666
 
-La entrega activa sigue la estructura 7A de Marco y esta montada en **db_test**: cinco tablas, doce triggers, tres vistas, diez categorias y 5007 productos (5000 propios de Luis, cinco ejemplos del segundo vendedor y dos iniciales).
+## 2.º Congreso Internacional NEXT UTXJ 2026
 
-[Documentacion y orden de ejecucion](Practica03/7A/README.md)
+**Alumno:** Luis David Cruz Flores  
+**Matrícula:** 240666  
+**Universidad:** Universidad Tecnológica de Xicotepec de Juárez  
+**Periodo:** 23 al 27 de noviembre de 2026  
+**Área:** Tecnologías de la Información  
 
-[Consultas de verificacion con comentarios](Practica03/7A/queries/consultas_docente_adaptadas.sql)
+## Descripción
 
-La carpeta Mysql corresponde a intentos anteriores y queda como historial. El montaje vigente esta en Practica03/7A.
+Este repositorio contiene mi línea de tiempo interactiva sobre mi
+participación en el Congreso NEXT UTXJ 2026, incluyendo conferencias,
+evidencias fotográficas, conclusiones, puntos de interés y metas personales.
+
+## Participación
+
+| Día | Actividades |
+|---|---|
+| Lunes 23 | Conferencias virtuales |
+| Martes 24 | Conferencia magistral |
+| Miércoles 25 | Conferencias presenciales |
+| Jueves 26 | Conferencia magistral |
+| Viernes 27 | Conferencias magistrales, presentación de City Report y clausura |
+
+## Evidencias
+
+Se incluyen 30 evidencias fotográficas correspondientes a las
+conferencias del lunes y miércoles, organizadas por ponente.
+
+[Consultar evidencias fotográficas](evidencias/)
+
+## Línea de tiempo interactiva
+
+La línea de tiempo permite consultar las actividades por día,
+visualizar las evidencias de cada ponente y conocer mis
+reflexiones personales sobre las conferencias.
+
+[Consultar línea de tiempo](index.html)
+
+## Proyecto integrador
+
+City Report es una plataforma web y móvil orientada al registro
+y seguimiento de reportes ciudadanos, presentada durante la
+demostración de proyectos integradores del congreso.
+
+## Tecnologías utilizadas
+
+- HTML5
+- CSS3
+- JavaScript
+- Git y GitHub
+- Visual Studio Code
+
+---
+
+Congreso NEXT UTXJ 2026 | Luis David Cruz Flores | 240666
