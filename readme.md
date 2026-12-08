@@ -8,6 +8,14 @@
 **Periodo:** 23 al 27 de noviembre de 2026  
 **Área:** Tecnologías de la Información  
 
+## 🌐 Línea de tiempo interactiva
+
+[![Abrir línea de tiempo](https://img.shields.io/badge/ABRIR-LÍNEA_DE_TIEMPO-2563EB?style=for-the-badge&logo=github)](https://juliareyes536.github.io/Practicas_BDN_240666/CongresoNEXT26/index.html)
+
+La línea de tiempo permite consultar las actividades por día,
+visualizar las evidencias de cada ponente y conocer mis
+reflexiones personales sobre las conferencias.
+
 ## Descripción
 
 Este repositorio contiene mi línea de tiempo interactiva sobre mi
@@ -31,14 +39,6 @@ conferencias del lunes y miércoles, organizadas por ponente.
 
 [Consultar evidencias fotográficas](evidencias/)
 
-## Línea de tiempo interactiva
-
-La línea de tiempo permite consultar las actividades por día,
-visualizar las evidencias de cada ponente y conocer mis
-reflexiones personales sobre las conferencias.
-
-[Consultar línea de tiempo](index.html)
-
 ## Proyecto integrador
 
 City Report es una plataforma web y móvil orientada al registro
@@ -51,6 +51,7 @@ demostración de proyectos integradores del congreso.
 - CSS3
 - JavaScript
 - Git y GitHub
+- GitHub Pages
 - Visual Studio Code
 
 ---
