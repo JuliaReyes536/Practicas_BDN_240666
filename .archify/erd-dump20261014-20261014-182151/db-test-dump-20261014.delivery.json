@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6b7ae5f2-8f40-4543-9f4d-9b74611a57c3",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "C:\\Users\\luisd\\Desktop\\Practicas_BDN_240666\\.archify\\erd-dump20261014-20261014-182151\\candidate.json",
+  "output": "C:\\Users\\luisd\\Desktop\\Practicas_BDN_240666\\.archify\\erd-dump20261014-20261014-182151\\db-test-dump-20261014.html",
+  "specification": {
+    "sha256": "6e631e263387d7d33f198369d9ceffbc6973a27ab3ab3abf4a86d9d9150af0a4",
+    "bytes": 13081
+  },
+  "artifact": {
+    "sha256": "7bb958c762a2c2d85e012b1f61395961dbe4c02a32560c6b4332ad08b3cceeec",
+    "bytes": 887479
+  }
+}

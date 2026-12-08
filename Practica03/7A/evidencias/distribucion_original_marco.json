@@ -1,0 +1,12 @@
+{
+  "tb_users / Create / root@localhost": 3,
+  "tb_users / Create / natalia.martinez@PC-02": 3,
+  "tb_users / Update / natalia.martinez@PC-02": 1,
+  "tb_users / Delete / natalia.martinez@PC-02": 1,
+  "tb_products / Create / root@localhost": 2,
+  "tb_products / Create / yazmin.esquivel@10.10.60.26": 5,
+  "tb_products / Create / ivan.flores@DESKTOP-V77K1FA": 5000,
+  "tb_users / Create / saul.barrios@PC-06": 3,
+  "tbc_categories / Create / marco.ramirez@localhost": 1,
+  "tbc_categories / Create / saul.barrios@10.10.60.15": 99
+}

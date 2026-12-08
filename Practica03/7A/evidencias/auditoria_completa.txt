@@ -1,0 +1,14 @@
+OK: Sin productos, categorías ni relaciones huérfanas
+OK: Importes y existencias válidos
+OK: Columnas de las cinco tablas en utf8mb4
+OK: todos los textos almacenados revisados; sin caracteres de reemplazo ni mojibake
+OK: trazabilidad por ID conserva el autor tras cambiar correo y apodo
+OK: alan.cruz inserta/actualiza productos con autor correcto y no altera bitácora ni elimina productos
+OK: jose.luis inserta/actualiza productos con autor correcto y no altera bitácora ni elimina productos
+OK: soporte crea categorías con emoji y relaciones; autor y UTF-8 correctos
+OK: unicidad y las tres claves foráneas rechazan duplicados y referencias inexistentes
+OK: todas las operaciones de prueba revertidas; bitácora persistente intacta
+OK: cinco definiciones comparadas con Marco, incluidos tipos, llaves y restricciones.
+OK: 60 permisos obsoletos del montaje anterior revocados.
+OK: instalacion desde cero y segunda ejecucion sin duplicados; cuentas y contrasenas conservadas.
+OK: consultas comentadas ejecutadas sin errores.

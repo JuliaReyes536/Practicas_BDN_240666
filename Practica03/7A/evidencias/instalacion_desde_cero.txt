@@ -1,0 +1,22 @@
+OK: primera instalacion en base temporal vacia.
+OK: segunda ejecucion conserva datos, bitacora, cuentas y contrasenas.
+OK scripts/02_bitacora_7A.sql con root
+OK scripts/03_vistas_7A.sql con root
+OK scripts/remote_users_privileges_creation_7A.sql con root
+Carga existente: productos_iniciales_7A.sql
+Carga existente: productos_seller1_7A.sql
+Carga existente: productos_seller2_7A.sql
+Carga existente: 10_categorias_support_7A.sql
+Carga existente: categorizacion_support_7A.sql
+Carga existente: usuarios_7A.sql
+Estructura: cinco tablas, doce triggers, tres vistas, cero procedimientos.
+Datos propios: 45000 campos coinciden con el CSV original.
+{"total":5007,"alan":5000,"jose":5,"iniciales_root":2,"categorias":10}
+luis.david: login y rol super_admin OK
+marco.ramirez: login y rol admin OK
+ivan.ojeda: login y rol support OK
+alan.cruz: login y rol saler OK
+jose.luis: login y rol saler OK
+ivan.macin: login y rol unregistered OK
+Los doce triggers funcionan; pruebas revertidas.
+Todos los productos tienen categoria y autoria verificada.

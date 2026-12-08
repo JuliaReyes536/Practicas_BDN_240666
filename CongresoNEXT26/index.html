@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1120">
+  <meta name="description" content="Mi experiencia en el 2.º Congreso Internacional NEXT UTXJ 2026: actividades, fotografías y reflexiones personales.">
+  <title>Mi experiencia en NEXT 2026</title>
+  <link rel="preload" as="image" href="assets/next-congress-logo.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#inicio" aria-label="NEXT 2026, inicio">
+        <img src="assets/next-congress-logo.png" alt="Logotipo oficial del Congreso NEXT UTXJ 2026">
+        <span class="brand-copy">
+          <strong>NEXT <span>2026</span></strong>
+          <small>2.º CONGRESO INTERNACIONAL</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="button button-quiet" id="importButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 14v5h14v-5"/></svg>
+          Importar reflexiones
+        </button>
+        <button class="button button-outline" id="exportButton" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>
+          Exportar JSON
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-glow hero-glow-blue" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-violet" aria-hidden="true"></div>
+      <div class="shell hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> UNA BITÁCORA DE EXPERIENCIA</div>
+          <h1>Mi experiencia<br>en <span>NEXT 2026.</span></h1>
+          <p class="hero-lede">Una semana de innovación, tecnología y aprendizaje.</p>
+          <div class="hero-facts">
+            <span class="fact">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3.5v3M16.5 3.5v3M4 9.5h16"/></svg>
+              23–27 de noviembre de 2026
+            </span>
+            <span class="fact">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V6.5L12 3l8 3.5V20M2.5 20h19M9 20v-5h6v5M8 9h.01M12 9h.01M16 9h.01"/></svg>
+              Universidad Tecnológica de Xicotepec de Juárez
+            </span>
+          </div>
+        </div>
+        <aside class="hero-aside" aria-label="Resumen del congreso">
+          <div class="completion-card">
+            <div class="completion-top"><span class="live-dot"></span> CONGRESO FINALIZADO</div>
+            <div class="completion-number">100<span>%</span></div>
+            <p>Una semana completa de participación</p>
+            <div class="completion-track" aria-label="Progreso del congreso: 100 por ciento"><span></span></div>
+            <div class="completion-meta"><span>Inicio · 23 nov.</span><span>Fin · 27 nov.</span></div>
+          </div>
+          <div class="hero-stamp" aria-hidden="true">
+            <span>UTXJ</span>
+            <i></i>
+            <small>XICOTEPEC<br>DE JUÁREZ</small>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="shell dashboard" aria-label="Resumen de participación">
+      <div class="stat-card stat-card-primary">
+        <div class="stat-icon icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3.5v3M16.5 3.5v3M4 9.5h16"/></svg></div>
+        <div><strong class="stat-value" id="statDays">5</strong><span class="stat-label">días de participación</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon icon-cyan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h12M8 12h12M8 19h12M3.5 5h.01M3.5 12h.01M3.5 19h.01"/></svg></div>
+        <div><strong class="stat-value" id="statActivities">25</strong><span class="stat-label">actividades</span></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon icon-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="m20.5 15-5-5-8 8"/></svg></div>
+        <div><strong class="stat-value" id="statPhotos">30</strong><span class="stat-label">evidencias fotográficas</span></div>
+      </div>
+      <div class="stat-card stat-card-subtle">
+        <div class="stat-icon icon-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7"/></svg></div>
+        <div><strong class="stat-value" id="statWithPhotos">10</strong><span class="stat-label">actividades con fotos</span></div>
+      </div>
+      <div class="stat-card stat-card-subtle">
+        <div class="stat-icon icon-muted"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12h8"/></svg></div>
+        <div><strong class="stat-value" id="statWithoutPhotos">15</strong><span class="stat-label">sin evidencias</span></div>
+      </div>
+    </section>
+
+    <section class="shell journey-section" aria-labelledby="journey-title">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow section-eyebrow"><span class="eyebrow-line"></span> MI RECORRIDO</div>
+          <h2 id="journey-title">Cinco días, nuevas perspectivas<span>.</span></h2>
+          <p>Elige una jornada para explorar las actividades y sus evidencias.</p>
+        </div>
+        <div class="journey-progress">
+          <div class="progress-label"><span id="selectedDayLabel">Jornada 1 de 5</span><span id="selectedDayPercent">20%</span></div>
+          <div class="day-progress-track" role="progressbar" id="dayProgress" aria-label="Jornada seleccionada" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1"><span id="dayProgressBar"></span></div>
+        </div>
+      </div>
+
+      <nav class="day-switcher" id="daySwitcher" aria-label="Seleccionar día del congreso"></nav>
+
+      <div class="activity-toolbar">
+        <div class="activity-heading">
+          <div><span class="eyebrow section-eyebrow"><span class="eyebrow-line"></span> ACTIVIDADES</span>
+            <h3 id="activityHeading">Lunes 23 de noviembre</h3></div>
+          <span class="result-count" id="resultCount" aria-live="polite"></span>
+        </div>
+        <div class="filters">
+          <label class="search-control">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+            <span class="sr-only">Buscar ponente o conferencia</span>
+            <input id="searchInput" type="search" placeholder="Buscar conferencia o ponente…" autocomplete="off">
+          </label>
+          <label class="evidence-select-wrap">
+            <span class="sr-only">Filtrar por evidencias fotográficas</span>
+            <select id="evidenceFilter">
+              <option value="all">Todas las actividades</option>
+              <option value="with">Con fotografías</option>
+              <option value="without">Sin fotografías</option>
+            </select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+          </label>
+        </div>
+      </div>
+
+      <div class="day-context" id="dayContext"></div>
+      <div class="activity-list" id="activityList" aria-live="polite"></div>
+      <div class="no-results" id="noResults" hidden>
+        <span class="no-results-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5M8 10.8h5.5"/></svg></span>
+        <h3>No encontramos actividades</h3>
+        <p>Prueba con otro nombre o cambia los filtros de búsqueda.</p>
+        <button class="button button-outline" id="clearFilters" type="button">Limpiar filtros</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><span class="footer-kicker">2.º CONGRESO INTERNACIONAL NEXT UTXJ 2026</span><p>Universidad Tecnológica de Xicotepec de Juárez</p></div>
+      <img src="assets/utxj-official-identity.png" alt="Identidad institucional del programa oficial del Congreso NEXT 2026">
+    </div>
+  </footer>
+
+  <dialog class="detail-dialog" id="detailDialog" aria-labelledby="detailTitle">
+    <div id="detailContent"></div>
+  </dialog>
+
+  <dialog class="lightbox-dialog" id="lightboxDialog" aria-label="Visor de fotografías">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Cerrar visor">×</button>
+    <button class="lightbox-arrow lightbox-prev" id="lightboxPrev" type="button" aria-label="Fotografía anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImage" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox-arrow lightbox-next" id="lightboxNext" type="button" aria-label="Fotografía siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  </dialog>
+
+  <input id="importFile" type="file" accept="application/json,.json" hidden>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

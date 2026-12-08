@@ -1,0 +1,11 @@
+Estructura: cinco tablas, doce triggers, tres vistas, cero procedimientos.
+Datos propios: 45000 campos coinciden con el CSV original.
+{"total":5007,"alan":5000,"jose":5,"iniciales_root":2,"categorias":10}
+luis.david: login y rol super_admin OK
+marco.ramirez: login y rol admin OK
+ivan.ojeda: login y rol support OK
+alan.cruz: login y rol saler OK
+jose.luis: login y rol saler OK
+ivan.macin: login y rol unregistered OK
+Los doce triggers funcionan; pruebas revertidas.
+Todos los productos tienen categoria y autoria verificada.

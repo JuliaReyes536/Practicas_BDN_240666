@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "specification": {
+    "path": "C:\\Users\\luisd\\Desktop\\Practicas_BDN_240666\\.archify\\erd-dump20261014-20261014-182151\\candidate.json",
+    "sha256": "6e631e263387d7d33f198369d9ceffbc6973a27ab3ab3abf4a86d9d9150af0a4",
+    "bytes": 13081
+  },
+  "artifact": {
+    "path": "C:\\Users\\luisd\\Desktop\\Practicas_BDN_240666\\.archify\\erd-dump20261014-20261014-182151\\db-test-dump-20261014.html",
+    "sha256": "7bb958c762a2c2d85e012b1f61395961dbe4c02a32560c6b4332ad08b3cceeec",
+    "bytes": 887479
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "C:\\Users\\luisd\\Desktop\\Practicas_BDN_240666\\.archify\\erd-dump20261014-20261014-182151\\db-test-dump-20261014.finalize.json",
+    "summaryReceipt": "C:\\Users\\luisd\\Desktop\\Practicas_BDN_240666\\.archify\\erd-dump20261014-20261014-182151\\db-test-dump-20261014.finalize-summary.json",
+    "browserCheckReceipt": "C:\\Users\\luisd\\Desktop\\Practicas_BDN_240666\\.archify\\erd-dump20261014-20261014-182151\\db-test-dump-20261014.browser-check.json"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.1.0",
+    "availableVersion": "3.1.0",
+    "releaseNotes": null,
+    "checkedAt": "2026-10-14T23:13:08.144Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 16411,
+  "visualReviewRecommendation": {
+    "action": "inspect-route-readability",
+    "signals": {
+      "routesOverSuggestedBends": 5
+    },
+    "reason": "Automated gates passed, but crossings or detours still need perceptual review before claiming visual quality.",
+    "affectedRoutes": {
+      "crossings": [],
+      "detours": [
+        {
+          "relationship": {
+            "id": "product_category_category",
+            "from": "product_categories",
+            "to": "categories",
+            "label": "",
+            "collectionIndex": 0,
+            "artifactIndex": 1
+          },
+          "bends": 3,
+          "stretch": 1.04
+        },
+        {
+          "relationship": {
+            "id": "product_category_product",
+            "from": "product_categories",
+            "to": "products",
+            "label": "",
+            "collectionIndex": 1,
+            "artifactIndex": 2
+          },
+          "bends": 4,
+          "stretch": 1.154
+        },
+        {
+          "relationship": {
+            "id": "provider_product",
+            "from": "providers",
+            "to": "products",
+            "label": "",
+            "collectionIndex": 2,
+            "artifactIndex": 3
+          },
+          "bends": 4,
+          "stretch": 1
+        },
+        {
+          "relationship": {
+            "id": "wishlist_product",
+            "from": "wishlist_products",
+            "to": "products",
+            "label": "",
+            "collectionIndex": 4,
+            "artifactIndex": 5
+          },
+          "bends": 3,
+          "stretch": 1.045
+        },
+        {
+          "relationship": {
+            "id": "wishlist_user",
+            "from": "wishlist_products",
+            "to": "users",
+            "label": "",
+            "collectionIndex": 5,
+            "artifactIndex": 6
+          },
+          "bends": 4,
+          "stretch": 1
+        }
+      ],
+      "truncated": false
+    },
+    "repair": "Advisory only: this mode places or routes these relationships itself. Report them; do not remove relationships or meaning to reduce crossings."
+  }
+}

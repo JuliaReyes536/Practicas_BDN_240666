@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Esquema de db_test",
+    "locale": "es",
+    "output": ".archify/erd-db-test-20261014-170624/db-test.html",
+    "quality_profile": "standard",
+    "views": [
+      {
+        "id": "pedidos",
+        "label": "Ciclo de pedido",
+        "focus": ["users", "orders", "order_details", "payments", "purchases", "products"],
+        "note": "Pedidos pertenecen a usuarios y concentran detalles, pagos y compras consolidadas."
+      },
+      {
+        "id": "catalogo",
+        "label": "Catálogo",
+        "focus": ["products", "categories", "product_categories"],
+        "note": "La relación de productos y categorías se resuelve con una tabla puente."
+      },
+      {
+        "id": "auditoria",
+        "label": "Auditoría",
+        "focus": ["logs", "users", "orders", "products"],
+        "note": "La bitácora almacena referencias genéricas, no claves foráneas al dominio."
+      }
+    ]
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 48,
+    "gapY": 40,
+    "entityW": 280,
+    "rowH": 17
+  },
+  "entities": [
+    {
+      "id": "users",
+      "label": "tb_users",
+      "row": 0,
+      "col": 0,
+      "attributes": [
+        { "name": "ID", "type": "int", "key": "pk" },
+        { "name": "email", "type": "varchar(80)", "key": "uk" },
+        { "name": "nick", "type": "varchar(100)", "key": "uk" },
+        { "name": "password", "type": "varchar(255)" },
+        { "name": "creation_date", "type": "datetime" },
+        { "name": "last_update", "type": "datetime" },
+        { "name": "last_login", "type": "datetime" },
+        { "name": "nickname", "type": "varchar(100)" },
+        { "name": "rol", "type": "varchar(32)" },
+        { "name": "deleted_at", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "orders",
+      "label": "tb_orders",
+      "row": 0,
+      "col": 1,
+      "attributes": [
+        { "name": "ID", "type": "bigint unsigned", "key": "pk" },
+        { "name": "order_number", "type": "varchar(32)", "key": "uk" },
+        { "name": "user_id", "type": "int", "key": "fk", "references": "users.ID" },
+        { "name": "ordered_at", "type": "datetime" },
+        { "name": "order_status", "type": "enum" },
+        { "name": "shipping_status", "type": "enum" },
+        { "name": "recipient_name", "type": "varchar(150)" },
+        { "name": "recipient_phone", "type": "varchar(30)" },
+        { "name": "address_line", "type": "varchar(220)" },
+        { "name": "neighborhood", "type": "varchar(120)" },
+        { "name": "city", "type": "varchar(120)" },
+        { "name": "state_region", "type": "varchar(120)" },
+        { "name": "postal_code", "type": "varchar(12)" },
+        { "name": "country_code", "type": "char(2)" },
+        { "name": "subtotal", "type": "decimal(12,2)" },
+        { "name": "shipping_cost", "type": "decimal(12,2)" },
+        { "name": "total_amount", "type": "decimal(12,2)" },
+        { "name": "notes", "type": "varchar(500)" },
+        { "name": "deleted_at", "type": "datetime" },
+        { "name": "created_at", "type": "datetime" },
+        { "name": "updated_at", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "order_details",
+      "label": "tb_order_details",
+      "row": 0,
+      "col": 2,
+      "attributes": [
+        { "name": "ID", "type": "bigint unsigned", "key": "pk" },
+        { "name": "order_id", "type": "bigint unsigned", "key": ["fk", "uk"], "references": "orders.ID" },
+        { "name": "product_id", "type": "int unsigned", "key": ["fk", "uk"], "references": "products.ID" },
+        { "name": "product_sku", "type": "varchar(80)" },
+        { "name": "product_name", "type": "varchar(255)" },
+        { "name": "quantity", "type": "int unsigned" },
+        { "name": "unit_price", "type": "decimal(10,2)" },
+        { "name": "line_total", "type": "decimal(12,2)" },
+        { "name": "created_at", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "products",
+      "label": "tb_products",
+      "row": 0,
+      "col": 3,
+      "attributes": [
+        { "name": "ID", "type": "int unsigned", "key": "pk" },
+        { "name": "SKU", "type": "varchar(50)", "key": "uk" },
+        { "name": "name", "type": "varchar(250)" },
+        { "name": "description", "type": "text" },
+        { "name": "current_price", "type": "decimal(10,2)" },
+        { "name": "current_stock", "type": "int unsigned" },
+        { "name": "status", "type": "bit(1)" },
+        { "name": "creation_date", "type": "datetime" },
+        { "name": "last_update", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "logs",
+      "label": "tb_logs",
+      "row": 1,
+      "col": 0,
+      "attributes": [
+        { "name": "ID", "type": "int", "key": "pk" },
+        { "name": "table_name", "type": "varchar(100)" },
+        { "name": "table_operation", "type": "enum" },
+        { "name": "db_user", "type": "varchar(80)" },
+        { "name": "operation_description", "type": "text" },
+        { "name": "operation_date", "type": "datetime" },
+        { "name": "operation_status", "type": "bit(1)" },
+        { "name": "db_role", "type": "text" },
+        { "name": "entity_id", "type": "bigint unsigned" },
+        { "name": "related_id", "type": "bigint unsigned" },
+        { "name": "db_account", "type": "varchar(288)" },
+        { "name": "role_source", "type": "varchar(40)" }
+      ]
+    },
+    {
+      "id": "payments",
+      "label": "tb_payments",
+      "row": 1,
+      "col": 1,
+      "attributes": [
+        { "name": "ID", "type": "bigint unsigned", "key": "pk" },
+        { "name": "order_id", "type": "bigint unsigned", "key": "fk", "references": "orders.ID" },
+        { "name": "user_id", "type": "int", "key": "fk", "references": "users.ID" },
+        { "name": "payment_method", "type": "enum" },
+        { "name": "payment_type", "type": "enum" },
+        { "name": "payment_status", "type": "enum" },
+        { "name": "amount", "type": "decimal(12,2)" },
+        { "name": "payment_reference", "type": "varchar(120)" },
+        { "name": "paid_at", "type": "datetime" },
+        { "name": "created_at", "type": "datetime" },
+        { "name": "updated_at", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "purchases",
+      "label": "tb_purchases",
+      "row": 1,
+      "col": 2,
+      "attributes": [
+        { "name": "ID", "type": "bigint unsigned", "key": "pk" },
+        { "name": "purchase_number", "type": "varchar(32)", "key": "uk" },
+        { "name": "order_id", "type": "bigint unsigned", "key": ["fk", "uk"], "references": "orders.ID" },
+        { "name": "purchased_at", "type": "datetime" },
+        { "name": "purchase_status", "type": "enum" },
+        { "name": "amount", "type": "decimal(12,2)" },
+        { "name": "created_at", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "product_categories",
+      "label": "tbd_products_categories",
+      "row": 1,
+      "col": 3,
+      "attributes": [
+        { "name": "product_id", "type": "int unsigned", "key": ["pk", "fk"], "references": "products.ID" },
+        { "name": "category_id", "type": "int unsigned", "key": ["pk", "fk"], "references": "categories.ID" },
+        { "name": "creation_date", "type": "datetime" },
+        { "name": "status", "type": "bit(1)" },
+        { "name": "last_update", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "categories",
+      "label": "tbc_categories",
+      "row": 1,
+      "col": 4,
+      "attributes": [
+        { "name": "ID", "type": "int unsigned", "key": "pk" },
+        { "name": "code", "type": "varchar(10)", "key": "uk" },
+        { "name": "name", "type": "varchar(120)", "key": "uk" },
+        { "name": "description", "type": "text" },
+        { "name": "status", "type": "bit(1)" },
+        { "name": "creation_date", "type": "datetime" },
+        { "name": "last_update", "type": "datetime" },
+        { "name": "sup_id_category", "type": "int unsigned", "key": "fk", "references": "categories.ID" }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "order_user",
+      "from": "orders",
+      "to": "users",
+      "label": "usuario",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "detail_order",
+      "from": "order_details",
+      "to": "orders",
+      "label": "pertenece a",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "detail_product",
+      "from": "order_details",
+      "to": "products",
+      "label": "producto",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "payment_order",
+      "from": "payments",
+      "to": "orders",
+      "label": "cargos y reembolsos",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "payment_user",
+      "from": "payments",
+      "to": "users",
+      "label": "pagador",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "purchase_order",
+      "from": "purchases",
+      "to": "orders",
+      "label": "consolida",
+      "fromCardinality": "one",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": false,
+      "variant": "dashed"
+    },
+    {
+      "id": "product_category_product",
+      "from": "product_categories",
+      "to": "products",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "product_category_category",
+      "from": "product_categories",
+      "to": "categories",
+      "fromCardinality": "many",
+      "fromOptional": true,
+      "toCardinality": "one",
+      "identifying": true
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Modelo y claves",
+      "items": [
+        "tb_order_details impide repetir el mismo producto dentro de un pedido mediante una clave única compuesta.",
+        "tb_purchases.order_id es único: cada compra consolidada corresponde a un pedido y un pedido puede aún no tener compra.",
+        "tbd_products_categories es la tabla puente N:M; ambas columnas forman su clave primaria."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Campos derivados y auditoría",
+      "items": [
+        "tb_users.nickname y tb_order_details.line_total son columnas generadas en el dump.",
+        "tbc_categories.sup_id_category es una autorreferencia opcional a la categoría superior.",
+        "tb_logs.entity_id y related_id son referencias genéricas sin FOREIGN KEY; no se dibujan relaciones ficticias.",
+        "El dump contiene triggers de auditoría que escriben en tb_logs; no se modelan como tablas."
+      ]
+    },
+    {
+      "dot": "slate",
+      "title": "Alcance",
+      "items": [
+        "Se muestran las nueve tablas físicas de db_test.",
+        "Se omiten las vistas (incluidas las vistas de compatibilidad) para mantener el diagrama centrado en el esquema relacional."
+      ]
+    }
+  ]
+}

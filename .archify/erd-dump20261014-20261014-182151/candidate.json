@@ -1,0 +1,371 @@
+{
+  "schema_version": 1,
+  "diagram_type": "erd",
+  "meta": {
+    "title": "Esquema de db_test — Dump 2026-10-14",
+    "locale": "es",
+    "output": ".archify/erd-dump20261014-20261014-182151/db-test-dump-20261014.html",
+    "quality_profile": "standard",
+    "views": [
+      {
+        "id": "accounts",
+        "label": "Usuarios",
+        "focus": ["users", "providers", "wishlist_products"],
+        "note": "Las relaciones mostradas existen como claves foráneas en el dump."
+      },
+      {
+        "id": "catalog",
+        "label": "Catálogo",
+        "focus": ["products", "categories", "payment_methods", "product_categories"],
+        "note": "Categorías admite jerarquía; la tabla puente conecta productos y categorías."
+      },
+      {
+        "id": "orders",
+        "label": "Pedidos",
+        "focus": ["orders", "order_details", "payments"],
+        "note": "El dump no declara FKs en estas tablas; los campos *_id no se dibujan como relaciones."
+      },
+      {
+        "id": "cart-wishlist",
+        "label": "Carritos y listas",
+        "focus": ["carts", "shopping_cart", "wishlist_products", "wishlist"],
+        "note": "Se conserva la estructura tal como está declarada; IDs sin constraint no son relaciones."
+      },
+      {
+        "id": "audit",
+        "label": "Auditoría",
+        "focus": ["logs"],
+        "note": "La tabla de bitácora conserva eventos; el dump no declara claves foráneas hacia ella."
+      }
+    ]
+  },
+  "layout": {
+    "mode": "grid",
+    "gapX": 36,
+    "gapY": 34,
+    "entityW": 258,
+    "rowH": 17
+  },
+  "entities": [
+    {
+      "id": "users",
+      "label": "tb_users",
+      "tag": "Usuarios",
+      "row": 0,
+      "col": 0,
+      "sublabel": "Filas en dump: 6",
+      "attributes": [
+        { "name": "ID", "type": "int unsigned", "key": "pk" },
+        { "name": "email", "type": "varchar(80)", "key": "uk" },
+        { "name": "nick", "type": "varchar(100)", "key": "uk" },
+        { "name": "password", "type": "varchar(255)" },
+        { "name": "creation_date", "type": "datetime" },
+        { "name": "last_update", "type": "datetime" },
+        { "name": "last_login", "type": "datetime" },
+        { "name": "status", "type": "bit(1)" }
+      ]
+    },
+    {
+      "id": "products",
+      "label": "tb_products",
+      "tag": "Catálogo",
+      "row": 0,
+      "col": 1,
+      "sublabel": "Filas en dump: 5007",
+      "attributes": [
+        { "name": "ID", "type": "int unsigned", "key": "pk" },
+        { "name": "SKU", "type": "varchar(50)", "key": "uk" },
+        { "name": "name", "type": "varchar(250)" },
+        { "name": "description", "type": "text" },
+        { "name": "current_price", "type": "decimal(10,2)" },
+        { "name": "current_stock", "type": "int unsigned" },
+        { "name": "status", "type": "bit(1)" },
+        { "name": "creation_date", "type": "datetime" },
+        { "name": "last_update", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "orders",
+      "label": "tbb_orders",
+      "tag": "Pedidos y pagos",
+      "row": 0,
+      "col": 2,
+      "sublabel": "Filas en dump: 0",
+      "attributes": [
+        { "name": "ID", "type": "int unsigned", "key": "pk" },
+        { "name": "key", "type": "varchar(40)" },
+        { "name": "User_ID", "type": "int" },
+        { "name": "total_products", "type": "int" },
+        { "name": "total_cost", "type": "decimal(10,3)" },
+        { "name": "status_string", "type": "enum" },
+        { "name": "status", "type": "bit(1)" },
+        { "name": "creation_date", "type": "datetime" },
+        { "name": "last_update", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "carts",
+      "label": "tb_carts",
+      "tag": "Carritos y listas",
+      "row": 0,
+      "col": 3,
+      "sublabel": "Filas en dump: 0",
+      "attributes": [
+        { "name": "ID", "type": "int", "key": "pk" },
+        { "name": "user_id", "type": "int" },
+        { "name": "status", "type": "bit(1)" },
+        { "name": "creation_date", "type": "datetime" },
+        { "name": "last_update", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "product_categories",
+      "label": "tbd_products_categories",
+      "tag": "Relaciones de catálogo",
+      "row": 0,
+      "col": 4,
+      "sublabel": "Filas en dump: 5007",
+      "attributes": [
+        { "name": "category_ID", "type": "int unsigned", "key": ["pk", "fk"], "references": "categories.ID" },
+        { "name": "product_ID", "type": "int unsigned", "key": ["pk", "fk"], "references": "products.ID" },
+        { "name": "status", "type": "bit(1)" },
+        { "name": "creation_date", "type": "datetime" },
+        { "name": "last_update", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "logs",
+      "label": "tb_logs",
+      "tag": "Auditoría",
+      "row": 0,
+      "col": 5,
+      "sublabel": "Filas en dump: 10030",
+      "attributes": [
+        { "name": "ID", "type": "int", "key": "pk" },
+        { "name": "table_name", "type": "varchar(100)" },
+        { "name": "table_operation", "type": "enum" },
+        { "name": "db_user", "type": "varchar(80)" },
+        { "name": "operation_description", "type": "text" },
+        { "name": "operation_date", "type": "datetime" },
+        { "name": "operation_status", "type": "bit(1)" }
+      ]
+    },
+    {
+      "id": "categories",
+      "label": "tbc_categories",
+      "tag": "Catálogo",
+      "row": 1,
+      "col": 1,
+      "sublabel": "Filas en dump: 10",
+      "attributes": [
+        { "name": "ID", "type": "int unsigned", "key": "pk" },
+        { "name": "name", "type": "varchar(120)", "key": "uk" },
+        { "name": "description", "type": "text" },
+        { "name": "sup_id_category", "type": "int unsigned", "key": "fk", "references": "categories.ID" },
+        { "name": "status", "type": "bit(1)" },
+        { "name": "creation_date", "type": "datetime" },
+        { "name": "last_update", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "payments",
+      "label": "tb_payments",
+      "tag": "Pedidos y pagos",
+      "row": 1,
+      "col": 2,
+      "width": 280,
+      "sublabel": "Filas en dump: 0",
+      "attributes": [
+        { "name": "ID", "type": "int", "key": "pk" },
+        { "name": "order_id", "type": "int" },
+        { "name": "payment_method_id", "type": "int" },
+        { "name": "amount", "type": "decimal(10,2)" },
+        { "name": "payment_status", "type": "enum" },
+        { "name": "transaction_reference", "type": "varchar(150)" },
+        { "name": "payment_date", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "shopping_cart",
+      "label": "tbd_shopping_cart",
+      "tag": "Carritos y listas",
+      "row": 1,
+      "col": 3,
+      "sublabel": "Filas en dump: 0",
+      "attributes": [
+        { "name": "ID", "type": "int", "key": "pk" },
+        { "name": "user_id", "type": "int" },
+        { "name": "offer_id", "type": "int" },
+        { "name": "product_id", "type": "int" },
+        { "name": "quantity", "type": "int" },
+        { "name": "creation_date", "type": "datetime" },
+        { "name": "last_update", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "providers",
+      "label": "tbd_products_users_providers",
+      "tag": "Relaciones de catálogo",
+      "row": 1,
+      "col": 4,
+      "sublabel": "Filas en dump: 0",
+      "attributes": [
+        { "name": "user_ID", "type": "int unsigned", "key": ["pk", "fk"], "references": "users.ID" },
+        { "name": "product_ID", "type": "int unsigned", "key": ["pk", "fk"], "references": "products.ID" },
+        { "name": "type_ownership", "type": "enum" },
+        { "name": "status", "type": "bit(1)" },
+        { "name": "avalaible_date", "type": "datetime" },
+        { "name": "creation_date", "type": "datetime" },
+        { "name": "last_update", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "payment_methods",
+      "label": "tbc_payment_methods",
+      "tag": "Catálogo",
+      "row": 2,
+      "col": 1,
+      "sublabel": "Filas en dump: 0",
+      "attributes": [
+        { "name": "ID", "type": "int", "key": "pk" },
+        { "name": "name", "type": "varchar(100)" },
+        { "name": "description", "type": "text" },
+        { "name": "status", "type": "bit(1)" },
+        { "name": "creation_date", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "order_details",
+      "label": "tbd_order_details",
+      "tag": "Pedidos y pagos",
+      "row": 2,
+      "col": 2,
+      "sublabel": "Filas en dump: 0",
+      "attributes": [
+        { "name": "ID", "type": "int", "key": "pk" },
+        { "name": "order_id", "type": "int" },
+        { "name": "product_id", "type": "int" },
+        { "name": "quantity", "type": "int" },
+        { "name": "unit_price", "type": "decimal(10,2)" },
+        { "name": "subtotal", "type": "decimal(10,2)" },
+        { "name": "creation_date", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "wishlist_products",
+      "label": "tbd_users_wishlist_products",
+      "tag": "Carritos y listas",
+      "row": 2,
+      "col": 3,
+      "sublabel": "Dump: tbd_users_wishlist_proudcts · Filas en dump: 0",
+      "attributes": [
+        { "name": "user_id", "type": "int unsigned", "key": ["pk", "fk"], "references": "users.ID" },
+        { "name": "product_id", "type": "int unsigned", "key": ["pk", "fk"], "references": "products.ID" },
+        { "name": "status", "type": "bit(1)" },
+        { "name": "creation_date", "type": "datetime" },
+        { "name": "last_update", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "wishlist",
+      "label": "tbd_wishlist",
+      "tag": "Carritos y listas",
+      "row": 3,
+      "col": 3,
+      "sublabel": "Filas en dump: 0",
+      "attributes": [
+        { "name": "ID", "type": "int", "key": "pk" },
+        { "name": "user_id", "type": "int" },
+        { "name": "product_id", "type": "int" },
+        { "name": "creation_date", "type": "datetime" }
+      ]
+    },
+    {
+      "id": "user_offers",
+      "label": "tbd_users_offer_products",
+      "tag": "Relaciones de catálogo",
+      "row": 2,
+      "col": 4,
+      "sublabel": "Filas en dump: 0",
+      "attributes": [
+        { "name": "ID", "type": "int unsigned", "key": "pk" },
+        { "name": "user_ID", "type": "int unsigned" },
+        { "name": "product_ID", "type": "int unsigned" },
+        { "name": "available_stock", "type": "int unsigned" },
+        { "name": "status", "type": "bit(1)" },
+        { "name": "creation_date", "type": "datetime" },
+        { "name": "available_date", "type": "datetime" },
+        { "name": "last_update", "type": "datetime" }
+      ]
+    }
+  ],
+  "relationships": [
+    {
+      "id": "product_category_category",
+      "from": "product_categories",
+      "to": "categories",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "product_category_product",
+      "from": "product_categories",
+      "to": "products",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "provider_product",
+      "from": "providers",
+      "to": "products",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "provider_user",
+      "from": "providers",
+      "to": "users",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "wishlist_product",
+      "from": "wishlist_products",
+      "to": "products",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    },
+    {
+      "id": "wishlist_user",
+      "from": "wishlist_products",
+      "to": "users",
+      "fromCardinality": "many",
+      "toCardinality": "one",
+      "identifying": true
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Lectura de las relaciones",
+      "items": [
+        "Cada línea representa una constraint FOREIGN KEY explícita en Dump20261014.sql.",
+        "tbc_categories.sup_id_category referencia la misma tabla; la columna conserva la marca FK y la autorreferencia se documenta aquí porque el renderer no dibuja lazos a la misma entidad.",
+        "tb_carts.user_id y otros campos *_id sin constraint no se convierten en relaciones."
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Conteos y nombre del dump",
+      "items": [
+        "Los totales corresponden a las filas serializadas en INSERT INTO de este dump, no a un conteo consultado en una base de datos en ejecución.",
+        "El dump nombra la tabla de favoritos de usuario como tbd_users_wishlist_proudcts; el encabezado usa el nombre solicitado tbd_users_wishlist_products y el subtítulo conserva el nombre SQL exacto."
+      ]
+    }
+  ]
+}
