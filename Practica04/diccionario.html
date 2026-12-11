@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Diccionario MySQL · 240666</title><link rel="stylesheet" href="atlas.css?v=e31188f"></head>
+<body>
+<a class="skip" href="#catalogo">Saltar al contenido</a><div class="shell catalog-layout"><aside class="catalog-side"><div class="atlas-sidebar-head"><a class="atlas-wordmark" href="index.html">BDN<span>.</span></a><span>Atlas MySQL</span><p><strong>db_test</strong><small>Luis David Cruz Flores · 240666<br>Ingeniería en Tecnologías de la Información e Innovación Digital (ITTID)<br>Universidad Tecnológica de Xicotepec de Juárez</small></p></div><nav class="atlas-sections" aria-label="Secciones del atlas"><a href="index.html">Visión general</a><a href="index.html#tablas">Tablas y registros</a><a href="diccionario.html" aria-current="page">Diccionario</a><a href="index.html#modelos">Modelo relacional</a><a href="diccionario.html#triggers">Triggers</a><a href="index.html#casos">Casos de prueba</a></nav><h2>Tablas</h2><details class="catalog-group"><summary>Identidad <span>3</span></summary><a class="domain-link" href="identidad.html">Abrir modelo Archify ↗</a><nav aria-label="Tablas de Identidad"><a href="#tb_users"><code>tb_users</code></a><a href="#tb_people"><code>tb_people</code></a><a href="#tb_logs"><code>tb_logs</code></a></nav></details>
+<details class="catalog-group"><summary>Catálogo <span>5</span></summary><a class="domain-link" href="catalogo.html">Abrir modelo Archify ↗</a><nav aria-label="Tablas de Catálogo"><a href="#tb_products"><code>tb_products</code></a><a href="#tbc_categories"><code>tbc_categories</code></a><a href="#tbd_products_categories"><code>tbd_products_categories</code></a><a href="#tbd_products_users_providers"><code>tbd_products_users_providers</code></a><a href="#tbd_users_wishlist_products"><code>tbd_users_wishlist_products</code></a></nav></details>
+<details class="catalog-group"><summary>Compra <span>4</span></summary><a class="domain-link" href="compra.html">Abrir modelo Archify ↗</a><nav aria-label="Tablas de Compra"><a href="#tb_carts"><code>tb_carts</code></a><a href="#tbd_carts_items"><code>tbd_carts_items</code></a><a href="#tb_buyer_orders"><code>tb_buyer_orders</code></a><a href="#tbd_order_items"><code>tbd_order_items</code></a></nav></details>
+<details class="catalog-group"><summary>Pagos <span>5</span></summary><a class="domain-link" href="pagos.html">Abrir modelo Archify ↗</a><nav aria-label="Tablas de Pagos"><a href="#tbc_payment_methods_types"><code>tbc_payment_methods_types</code></a><a href="#tbd_user_payment_methods"><code>tbd_user_payment_methods</code></a><a href="#tb_payment_methods"><code>tb_payment_methods</code></a><a href="#tb_payments"><code>tb_payments</code></a><a href="#tb_payment_transactions"><code>tb_payment_transactions</code></a></nav></details>
+<details class="catalog-group"><summary>Entrega <span>3</span></summary><a class="domain-link" href="entrega.html">Abrir modelo Archify ↗</a><nav aria-label="Tablas de Entrega"><a href="#tb_user_addresses"><code>tb_user_addresses</code></a><a href="#tbd_address_components"><code>tbd_address_components</code></a><a href="#tb_shipments"><code>tb_shipments</code></a></nav></details>
+<details class="catalog-group"><summary>Posventa <span>5</span></summary><a class="domain-link" href="posventa.html">Abrir modelo Archify ↗</a><nav aria-label="Tablas de Posventa"><a href="#tb_cancellations"><code>tb_cancellations</code></a><a href="#tbd_cancellation_items"><code>tbd_cancellation_items</code></a><a href="#tb_returns"><code>tb_returns</code></a><a href="#tbd_return_items"><code>tbd_return_items</code></a><a href="#tb_refunds"><code>tb_refunds</code></a></nav></details></aside><main id="catalogo" class="catalog-main"><p class="eyebrow">MYSQL / DB_TEST</p><h1>Diccionario de datos</h1><p>Consulta sus columnas, claves, referencias y triggers declarados.</p><p class="snapshot-note"><span id="snapshot-status">Conteos de filas sin captura verificada.</span> <a href="conteos.sql">Consulta SQL de solo lectura</a>.</p>
+<div class="lookup" hidden>
+<label>Buscar tabla, columna o tipo<input id="filter" type="search" placeholder="Ej. payment_ID"></label>
+<button type="button" id="clear">Limpiar</button>
+</div>
+<p id="matches" role="status"></p>
+<article class="entity" id="tb_buyer_orders"><h2>tb_buyer_orders</h2><p class="entity-meta">8 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tb_buyer_orders">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tb_buyer_orders"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>buyer_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_users">tb_users.id</a></td></tr>
+<tr><td>seller_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_users">tb_users.id</a></td></tr>
+<tr><td>subtotal</td><td>decimal(12,2)</td><td>NO</td><td>0.00</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>shipping_cost</td><td>decimal(12,2)</td><td>NO</td><td>0.00</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>fulfillment_status</td><td>enum(&#x27;Pending&#x27;,&#x27;Accepted&#x27;,&#x27;Preparing&#x27;,&#x27;Sent&#x27;,&#x27;Delivered&#x27;,&#x27;Canceled&#x27;,&#x27;Returned&#x27;)</td><td>NO</td><td>Pending</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>on update CURRENT_TIMESTAMP</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tb_cancellations"><h2>tb_cancellations</h2><p class="entity-meta">11 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tb_cancellations">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tb_cancellations"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>buyer_order_ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_buyer_orders">tb_buyer_orders.ID</a></td></tr>
+<tr><td>user_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_users">tb_users.id</a></td></tr>
+<tr><td>cancellation_reason</td><td>varchar(500)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>cancellation_status</td><td>enum(&#x27;Requested&#x27;,&#x27;Approved&#x27;,&#x27;Rejected&#x27;,&#x27;Completed&#x27;)</td><td>NO</td><td>Requested</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>requested_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>resolved_date</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>resolution_notes</td><td>text</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>status</td><td>bit(1)</td><td>NO</td><td>b&#x27;1&#x27;</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>on update CURRENT_TIMESTAMP</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tb_carts"><h2>tb_carts</h2><p class="entity-meta">5 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tb_carts">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tb_carts"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>user_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>UNI</td><td>—</td><td><a href="#tb_users">tb_users.id</a></td></tr>
+<tr><td>status</td><td>bit(1)</td><td>YES</td><td>b&#x27;1&#x27;</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>on update CURRENT_TIMESTAMP</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tb_logs"><h2>tb_logs</h2><p class="entity-meta">7 columnas · <a href="#triggers">0 triggers declarados</a> · <span data-row-count="tb_logs">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tb_logs"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>id</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>table_name</td><td>varchar(64)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>operation</td><td>enum(&#x27;Create&#x27;,&#x27;Read&#x27;,&#x27;Update&#x27;,&#x27;Delete&#x27;)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>db_user</td><td>varchar(100)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>description</td><td>text</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>operation_date</td><td>timestamp</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>MUL</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>operation_status</td><td>tinyint(1)</td><td>NO</td><td>1</td><td>—</td><td>—</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tb_payment_methods"><h2>tb_payment_methods</h2><p class="entity-meta">13 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tb_payment_methods">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tb_payment_methods"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>order_ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_buyer_orders">tb_buyer_orders.ID</a></td></tr>
+<tr><td>user_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_users">tb_users.id</a></td></tr>
+<tr><td>payment_method_type_ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tbc_payment_methods_types">tbc_payment_methods_types.ID</a></td></tr>
+<tr><td>payment_reference</td><td>varchar(150)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>amount</td><td>decimal(12,2)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>currency</td><td>char(3)</td><td>NO</td><td>MXN</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>payment_status</td><td>enum(&#x27;Pending&#x27;,&#x27;Authorized&#x27;,&#x27;Paid&#x27;,&#x27;Failed&#x27;,&#x27;Cancelled&#x27;,&#x27;Refunded&#x27;)</td><td>NO</td><td>Pending</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>payment_date</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>notes</td><td>text</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>status</td><td>bit(1)</td><td>NO</td><td>b&#x27;1&#x27;</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>on update CURRENT_TIMESTAMP</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tb_payment_transactions"><h2>tb_payment_transactions</h2><p class="entity-meta">7 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tb_payment_transactions">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tb_payment_transactions"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>payment_ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_payments">tb_payments.ID</a></td></tr>
+<tr><td>event_type</td><td>enum(&#x27;Created&#x27;,&#x27;Authorized&#x27;,&#x27;Captured&#x27;,&#x27;Failed&#x27;,&#x27;Refunded&#x27;,&#x27;PartiallyRefunded&#x27;)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>amount</td><td>decimal(12,2)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>event_reference</td><td>varchar(150)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>remarks</td><td>text</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tb_payments"><h2>tb_payments</h2><p class="entity-meta">11 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tb_payments">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tb_payments"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>order_ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_buyer_orders">tb_buyer_orders.ID</a></td></tr>
+<tr><td>amount</td><td>decimal(12,2)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>currency</td><td>char(3)</td><td>NO</td><td>MXN</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>payment_method</td><td>enum(&#x27;Card&#x27;,&#x27;SPEI&#x27;,&#x27;Transfer&#x27;,&#x27;Cash&#x27;)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>provider</td><td>varchar(50)</td><td>YES</td><td>—</td><td>MUL</td><td>—</td><td>—</td></tr>
+<tr><td>provider_reference</td><td>varchar(150)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>payment_status</td><td>enum(&#x27;Pending&#x27;,&#x27;Authorized&#x27;,&#x27;Paid&#x27;,&#x27;Failed&#x27;,&#x27;Refunded&#x27;,&#x27;PartiallyRefunded&#x27;)</td><td>NO</td><td>Pending</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>paid_date</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>on update CURRENT_TIMESTAMP</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tb_people"><h2>tb_people</h2><p class="entity-meta">9 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tb_people">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tb_people"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>id</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>user_id</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>UNI</td><td>—</td><td><a href="#tb_users">tb_users.id</a></td></tr>
+<tr><td>given_names</td><td>varchar(150)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>paternal_surname</td><td>varchar(150)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>maternal_surname</td><td>varchar(150)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>birth_date</td><td>date</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>gender_code</td><td>varchar(16)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>country_code</td><td>char(2)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>status</td><td>bit(1)</td><td>NO</td><td>b&#x27;1&#x27;</td><td>—</td><td>—</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tb_products"><h2>tb_products</h2><p class="entity-meta">10 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tb_products">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tb_products"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>id</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>name</td><td>varchar(140)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>description</td><td>text</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>price</td><td>decimal(10,2)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>stock</td><td>int</td><td>NO</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>seller_nickname</td><td>varchar(100)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>created_at</td><td>timestamp</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>sku</td><td>varchar(80)</td><td>NO</td><td>—</td><td>UNI</td><td>—</td><td>—</td></tr>
+<tr><td>status</td><td>tinyint(1)</td><td>NO</td><td>1</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tb_refunds"><h2>tb_refunds</h2><p class="entity-meta">15 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tb_refunds">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tb_refunds"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>payment_ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_payments">tb_payments.ID</a></td></tr>
+<tr><td>cancellation_ID</td><td>int unsigned</td><td>YES</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_cancellations">tb_cancellations.ID</a></td></tr>
+<tr><td>return_ID</td><td>int unsigned</td><td>YES</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_returns">tb_returns.ID</a></td></tr>
+<tr><td>amount</td><td>decimal(12,2)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>currency</td><td>char(3)</td><td>NO</td><td>MXN</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>refund_reason</td><td>varchar(500)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>refund_status</td><td>enum(&#x27;Requested&#x27;,&#x27;Approved&#x27;,&#x27;Processing&#x27;,&#x27;Completed&#x27;,&#x27;Rejected&#x27;,&#x27;Failed&#x27;)</td><td>NO</td><td>Requested</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>provider_reference</td><td>varchar(150)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>requested_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>processed_date</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>resolution_notes</td><td>text</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>status</td><td>bit(1)</td><td>NO</td><td>b&#x27;1&#x27;</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>on update CURRENT_TIMESTAMP</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tb_returns"><h2>tb_returns</h2><p class="entity-meta">14 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tb_returns">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tb_returns"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>buyer_order_ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_buyer_orders">tb_buyer_orders.ID</a></td></tr>
+<tr><td>order_item_ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tbd_order_items">tbd_order_items.ID</a></td></tr>
+<tr><td>user_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_users">tb_users.id</a></td></tr>
+<tr><td>quantity</td><td>int unsigned</td><td>NO</td><td>1</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>return_reason</td><td>varchar(500)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>return_status</td><td>enum(&#x27;Requested&#x27;,&#x27;Authorized&#x27;,&#x27;Rejected&#x27;,&#x27;InTransit&#x27;,&#x27;Received&#x27;,&#x27;Inspected&#x27;,&#x27;Completed&#x27;)</td><td>NO</td><td>Requested</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>requested_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>received_date</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>resolved_date</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>resolution_notes</td><td>text</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>status</td><td>bit(1)</td><td>NO</td><td>b&#x27;1&#x27;</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>on update CURRENT_TIMESTAMP</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tb_shipments"><h2>tb_shipments</h2><p class="entity-meta">13 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tb_shipments">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tb_shipments"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>buyer_order_ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_buyer_orders">tb_buyer_orders.ID</a></td></tr>
+<tr><td>address_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_user_addresses">tb_user_addresses.ID</a></td></tr>
+<tr><td>carrier</td><td>varchar(100)</td><td>YES</td><td>—</td><td>MUL</td><td>—</td><td>—</td></tr>
+<tr><td>tracking_number</td><td>varchar(150)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>shipping_cost</td><td>decimal(12,2)</td><td>NO</td><td>0.00</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>shipment_status</td><td>enum(&#x27;Pending&#x27;,&#x27;Preparing&#x27;,&#x27;Shipped&#x27;,&#x27;InTransit&#x27;,&#x27;Delivered&#x27;,&#x27;Failed&#x27;,&#x27;Returned&#x27;)</td><td>NO</td><td>Pending</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>shipped_date</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>estimated_delivery_date</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>delivered_date</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>status</td><td>bit(1)</td><td>NO</td><td>b&#x27;1&#x27;</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>on update CURRENT_TIMESTAMP</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tb_user_addresses"><h2>tb_user_addresses</h2><p class="entity-meta">12 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tb_user_addresses">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tb_user_addresses"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>user_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_users">tb_users.id</a></td></tr>
+<tr><td>address_label</td><td>varchar(100)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>recipient_name</td><td>varchar(150)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>recipient_phone</td><td>varchar(25)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>delivery_instructions</td><td>varchar(500)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>latitude</td><td>decimal(10,7)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>longitude</td><td>decimal(10,7)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>is_default</td><td>tinyint(1)</td><td>NO</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>status</td><td>bit(1)</td><td>NO</td><td>b&#x27;1&#x27;</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>on update CURRENT_TIMESTAMP</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tb_users"><h2>tb_users</h2><p class="entity-meta">7 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tb_users">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tb_users"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>id</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>email</td><td>varchar(160)</td><td>NO</td><td>—</td><td>UNI</td><td>—</td><td>—</td></tr>
+<tr><td>nickname</td><td>varchar(100)</td><td>NO</td><td>—</td><td>UNI</td><td>—</td><td>—</td></tr>
+<tr><td>password_hash</td><td>varchar(255)</td><td>NO</td><td>demo-hash-not-for-login</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>rol</td><td>varchar(32)</td><td>NO</td><td>unregistered</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>created_at</td><td>timestamp</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>status</td><td>bit(1)</td><td>NO</td><td>b&#x27;1&#x27;</td><td>—</td><td>—</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tbc_categories"><h2>tbc_categories</h2><p class="entity-meta">7 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tbc_categories">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tbc_categories"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>id</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>name</td><td>varchar(100)</td><td>NO</td><td>—</td><td>UNI</td><td>—</td><td>—</td></tr>
+<tr><td>description</td><td>text</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>parent_category_id</td><td>bigint unsigned</td><td>YES</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tbc_categories">tbc_categories.id</a></td></tr>
+<tr><td>status</td><td>tinyint(1)</td><td>NO</td><td>1</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>created_at</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tbc_payment_methods_types"><h2>tbc_payment_methods_types</h2><p class="entity-meta">6 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tbc_payment_methods_types">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tbc_payment_methods_types"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>code</td><td>varchar(30)</td><td>NO</td><td>—</td><td>UNI</td><td>—</td><td>—</td></tr>
+<tr><td>description</td><td>text</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>status</td><td>bit(1)</td><td>NO</td><td>b&#x27;1&#x27;</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>on update CURRENT_TIMESTAMP</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tbd_address_components"><h2>tbd_address_components</h2><p class="entity-meta">8 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tbd_address_components">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tbd_address_components"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>address_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td>tb_user_addresses.ID, tbd_address_components.address_ID</td></tr>
+<tr><td>value</td><td>varchar(255)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>component_type</td><td>varchar(50)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>status</td><td>bit(1)</td><td>NO</td><td>b&#x27;1&#x27;</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>address_sup_ID</td><td>bigint unsigned</td><td>YES</td><td>—</td><td>—</td><td>—</td><td><a href="#tbd_address_components">tbd_address_components.ID</a></td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>on update CURRENT_TIMESTAMP</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tbd_cancellation_items"><h2>tbd_cancellation_items</h2><p class="entity-meta">9 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tbd_cancellation_items">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tbd_cancellation_items"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>cancellation_ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_cancellations">tb_cancellations.ID</a></td></tr>
+<tr><td>order_item_ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tbd_order_items">tbd_order_items.ID</a></td></tr>
+<tr><td>quantity</td><td>int unsigned</td><td>NO</td><td>1</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>unit_amount</td><td>decimal(12,2)</td><td>NO</td><td>0.00</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>item_reason</td><td>varchar(500)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>status</td><td>bit(1)</td><td>NO</td><td>b&#x27;1&#x27;</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>on update CURRENT_TIMESTAMP</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tbd_carts_items"><h2>tbd_carts_items</h2><p class="entity-meta">5 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tbd_carts_items">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tbd_carts_items"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>cart_ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>—</td><td><a href="#tb_carts">tb_carts.ID</a></td></tr>
+<tr><td>provider_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>—</td><td><a href="#tbd_products_users_providers">tbd_products_users_providers.user_ID</a></td></tr>
+<tr><td>product_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>—</td><td><a href="#tbd_products_users_providers">tbd_products_users_providers.product_ID</a></td></tr>
+<tr><td>quantity</td><td>int</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tbd_order_items"><h2>tbd_order_items</h2><p class="entity-meta">8 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tbd_order_items">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tbd_order_items"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>seller_order_ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_buyer_orders">tb_buyer_orders.ID</a></td></tr>
+<tr><td>product_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_products">tb_products.id</a></td></tr>
+<tr><td>product_name</td><td>varchar(255)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>quantity</td><td>int unsigned</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>unit_price</td><td>decimal(12,2)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>subtotal</td><td>decimal(12,2)</td><td>YES</td><td>—</td><td>—</td><td>STORED GENERATED</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tbd_products_categories"><h2>tbd_products_categories</h2><p class="entity-meta">5 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tbd_products_categories">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tbd_products_categories"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>product_id</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>—</td><td><a href="#tb_products">tb_products.id</a></td></tr>
+<tr><td>category_id</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>—</td><td><a href="#tbc_categories">tbc_categories.id</a></td></tr>
+<tr><td>status</td><td>tinyint(1)</td><td>NO</td><td>1</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>created_at</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tbd_products_users_providers"><h2>tbd_products_users_providers</h2><p class="entity-meta">7 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tbd_products_users_providers">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tbd_products_users_providers"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>user_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>—</td><td><a href="#tb_users">tb_users.id</a></td></tr>
+<tr><td>product_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>—</td><td><a href="#tb_products">tb_products.id</a></td></tr>
+<tr><td>type_ownership</td><td>enum(&#x27;Owner&#x27;,&#x27;Reseller&#x27;,&#x27;Distributor&#x27;)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>status</td><td>bit(1)</td><td>NO</td><td>b&#x27;1&#x27;</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>avalaible_date</td><td>datetime</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED on update CURRENT_TIMESTAMP</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tbd_return_items"><h2>tbd_return_items</h2><p class="entity-meta">10 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tbd_return_items">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tbd_return_items"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>return_ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_returns">tb_returns.ID</a></td></tr>
+<tr><td>order_item_ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tbd_order_items">tbd_order_items.ID</a></td></tr>
+<tr><td>quantity</td><td>int unsigned</td><td>NO</td><td>1</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>unit_amount</td><td>decimal(12,2)</td><td>NO</td><td>0.00</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>item_reason</td><td>varchar(500)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>item_condition</td><td>enum(&#x27;Unknown&#x27;,&#x27;New&#x27;,&#x27;Opened&#x27;,&#x27;Damaged&#x27;)</td><td>NO</td><td>Unknown</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>status</td><td>bit(1)</td><td>NO</td><td>b&#x27;1&#x27;</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>on update CURRENT_TIMESTAMP</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tbd_user_payment_methods"><h2>tbd_user_payment_methods</h2><p class="entity-meta">11 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tbd_user_payment_methods">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tbd_user_payment_methods"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>auto_increment</td><td>—</td></tr>
+<tr><td>user_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tb_users">tb_users.id</a></td></tr>
+<tr><td>payment_method_type_ID</td><td>int unsigned</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td><a href="#tbc_payment_methods_types">tbc_payment_methods_types.ID</a></td></tr>
+<tr><td>provider</td><td>varchar(60)</td><td>NO</td><td>—</td><td>MUL</td><td>—</td><td>—</td></tr>
+<tr><td>provider_method_ref</td><td>varchar(255)</td><td>NO</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>label</td><td>varchar(100)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>last_four</td><td>char(4)</td><td>YES</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>is_default</td><td>tinyint</td><td>NO</td><td>0</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>status</td><td>bit(1)</td><td>NO</td><td>b&#x27;1&#x27;</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>YES</td><td>—</td><td>—</td><td>on update CURRENT_TIMESTAMP</td><td>—</td></tr>
+</table></div></article>
+<article class="entity" id="tbd_users_wishlist_products"><h2>tbd_users_wishlist_products</h2><p class="entity-meta">5 columnas · <a href="#triggers">3 triggers declarados</a> · <span data-row-count="tbd_users_wishlist_products">Filas sin verificar</span></p><div class="table-wrap" tabindex="0" role="region" aria-label="Columnas de tbd_users_wishlist_products"><table>
+<tr><th>Columna</th><th>Tipo</th><th>Admite NULL</th><th>Valor predeterminado</th><th>Clave</th><th>Detalle</th><th>Referencias</th></tr>
+<tr><td>user_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>—</td><td><a href="#tb_users">tb_users.id</a></td></tr>
+<tr><td>product_ID</td><td>bigint unsigned</td><td>NO</td><td>—</td><td>PRI</td><td>—</td><td><a href="#tb_products">tb_products.id</a></td></tr>
+<tr><td>status</td><td>bit(1)</td><td>NO</td><td>b&#x27;1&#x27;</td><td>—</td><td>—</td><td>—</td></tr>
+<tr><td>creation_date</td><td>datetime</td><td>NO</td><td>CURRENT_TIMESTAMP</td><td>—</td><td>DEFAULT_GENERATED</td><td>—</td></tr>
+<tr><td>last_update</td><td>datetime</td><td>NO</td><td>—</td><td>—</td><td>on update CURRENT_TIMESTAMP</td><td>—</td></tr>
+</table></div></article>
+<section id="triggers"><h2>Triggers de MySQL</h2><p>72 declaraciones en los scripts versionados: tres eventos AFTER por cada una de las 24 tablas operativas. La Práctica 03 excluye tb_logs porque recibe los registros de auditoría. El catálogo del VPS puede diferir.</p><div class="table-wrap" tabindex="0" role="region" aria-label="Triggers declarados"><table><caption>Disparadores versionados</caption><thead><tr><th>Trigger</th><th>Tabla</th><th>Evento</th><th>Origen</th></tr></thead><tbody><tr><td><code>audit_tb_buyer_orders_delete</code></td><td><a href="#tb_buyer_orders"><code>tb_buyer_orders</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_buyer_orders_insert</code></td><td><a href="#tb_buyer_orders"><code>tb_buyer_orders</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_buyer_orders_update</code></td><td><a href="#tb_buyer_orders"><code>tb_buyer_orders</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_cancellations_delete</code></td><td><a href="#tb_cancellations"><code>tb_cancellations</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_cancellations_insert</code></td><td><a href="#tb_cancellations"><code>tb_cancellations</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_cancellations_update</code></td><td><a href="#tb_cancellations"><code>tb_cancellations</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_carts_delete</code></td><td><a href="#tb_carts"><code>tb_carts</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_carts_insert</code></td><td><a href="#tb_carts"><code>tb_carts</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_carts_update</code></td><td><a href="#tb_carts"><code>tb_carts</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_payment_methods_delete</code></td><td><a href="#tb_payment_methods"><code>tb_payment_methods</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_payment_methods_insert</code></td><td><a href="#tb_payment_methods"><code>tb_payment_methods</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_payment_methods_update</code></td><td><a href="#tb_payment_methods"><code>tb_payment_methods</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_payment_transactions_delete</code></td><td><a href="#tb_payment_transactions"><code>tb_payment_transactions</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_payment_transactions_insert</code></td><td><a href="#tb_payment_transactions"><code>tb_payment_transactions</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_payment_transactions_update</code></td><td><a href="#tb_payment_transactions"><code>tb_payment_transactions</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_payments_delete</code></td><td><a href="#tb_payments"><code>tb_payments</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_payments_insert</code></td><td><a href="#tb_payments"><code>tb_payments</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_payments_update</code></td><td><a href="#tb_payments"><code>tb_payments</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>trg_people_delete</code></td><td><a href="#tb_people"><code>tb_people</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/01_people.sql">SQL fuente</a></td></tr><tr><td><code>trg_people_insert</code></td><td><a href="#tb_people"><code>tb_people</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/01_people.sql">SQL fuente</a></td></tr><tr><td><code>trg_people_update</code></td><td><a href="#tb_people"><code>tb_people</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/01_people.sql">SQL fuente</a></td></tr><tr><td><code>trg_products_delete</code></td><td><a href="#tb_products"><code>tb_products</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Unidad01/mysql/init/10-schema-roles.sql">SQL fuente</a></td></tr><tr><td><code>trg_products_insert</code></td><td><a href="#tb_products"><code>tb_products</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Unidad01/mysql/init/10-schema-roles.sql">SQL fuente</a></td></tr><tr><td><code>trg_products_update</code></td><td><a href="#tb_products"><code>tb_products</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Unidad01/mysql/init/10-schema-roles.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_refunds_delete</code></td><td><a href="#tb_refunds"><code>tb_refunds</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_refunds_insert</code></td><td><a href="#tb_refunds"><code>tb_refunds</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_refunds_update</code></td><td><a href="#tb_refunds"><code>tb_refunds</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_returns_delete</code></td><td><a href="#tb_returns"><code>tb_returns</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_returns_insert</code></td><td><a href="#tb_returns"><code>tb_returns</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_returns_update</code></td><td><a href="#tb_returns"><code>tb_returns</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_shipments_delete</code></td><td><a href="#tb_shipments"><code>tb_shipments</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_shipments_insert</code></td><td><a href="#tb_shipments"><code>tb_shipments</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_shipments_update</code></td><td><a href="#tb_shipments"><code>tb_shipments</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_user_addresses_delete</code></td><td><a href="#tb_user_addresses"><code>tb_user_addresses</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_user_addresses_insert</code></td><td><a href="#tb_user_addresses"><code>tb_user_addresses</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tb_user_addresses_update</code></td><td><a href="#tb_user_addresses"><code>tb_user_addresses</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>trg_users_delete</code></td><td><a href="#tb_users"><code>tb_users</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Unidad01/mysql/init/10-schema-roles.sql">SQL fuente</a></td></tr><tr><td><code>trg_users_insert</code></td><td><a href="#tb_users"><code>tb_users</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Unidad01/mysql/init/10-schema-roles.sql">SQL fuente</a></td></tr><tr><td><code>trg_users_update</code></td><td><a href="#tb_users"><code>tb_users</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Unidad01/mysql/init/10-schema-roles.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbc_payment_methods_types_delete</code></td><td><a href="#tbc_payment_methods_types"><code>tbc_payment_methods_types</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbc_payment_methods_types_insert</code></td><td><a href="#tbc_payment_methods_types"><code>tbc_payment_methods_types</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbc_payment_methods_types_update</code></td><td><a href="#tbc_payment_methods_types"><code>tbc_payment_methods_types</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_address_components_delete</code></td><td><a href="#tbd_address_components"><code>tbd_address_components</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_address_components_insert</code></td><td><a href="#tbd_address_components"><code>tbd_address_components</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_address_components_update</code></td><td><a href="#tbd_address_components"><code>tbd_address_components</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_cancellation_items_delete</code></td><td><a href="#tbd_cancellation_items"><code>tbd_cancellation_items</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_cancellation_items_insert</code></td><td><a href="#tbd_cancellation_items"><code>tbd_cancellation_items</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_cancellation_items_update</code></td><td><a href="#tbd_cancellation_items"><code>tbd_cancellation_items</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_carts_items_delete</code></td><td><a href="#tbd_carts_items"><code>tbd_carts_items</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_carts_items_insert</code></td><td><a href="#tbd_carts_items"><code>tbd_carts_items</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_carts_items_update</code></td><td><a href="#tbd_carts_items"><code>tbd_carts_items</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_order_items_delete</code></td><td><a href="#tbd_order_items"><code>tbd_order_items</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_order_items_insert</code></td><td><a href="#tbd_order_items"><code>tbd_order_items</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_order_items_update</code></td><td><a href="#tbd_order_items"><code>tbd_order_items</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_products_users_providers_delete</code></td><td><a href="#tbd_products_users_providers"><code>tbd_products_users_providers</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_products_users_providers_insert</code></td><td><a href="#tbd_products_users_providers"><code>tbd_products_users_providers</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_products_users_providers_update</code></td><td><a href="#tbd_products_users_providers"><code>tbd_products_users_providers</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_return_items_delete</code></td><td><a href="#tbd_return_items"><code>tbd_return_items</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_return_items_insert</code></td><td><a href="#tbd_return_items"><code>tbd_return_items</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_return_items_update</code></td><td><a href="#tbd_return_items"><code>tbd_return_items</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_user_payment_methods_delete</code></td><td><a href="#tbd_user_payment_methods"><code>tbd_user_payment_methods</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_user_payment_methods_insert</code></td><td><a href="#tbd_user_payment_methods"><code>tbd_user_payment_methods</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_user_payment_methods_update</code></td><td><a href="#tbd_user_payment_methods"><code>tbd_user_payment_methods</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_users_wishlist_products_delete</code></td><td><a href="#tbd_users_wishlist_products"><code>tbd_users_wishlist_products</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_users_wishlist_products_insert</code></td><td><a href="#tbd_users_wishlist_products"><code>tbd_users_wishlist_products</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_users_wishlist_products_update</code></td><td><a href="#tbd_users_wishlist_products"><code>tbd_users_wishlist_products</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/02_commerce_schema.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbc_categories_insert</code></td><td><a href="#tbc_categories"><code>tbc_categories</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/03_trace_categories.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbc_categories_update</code></td><td><a href="#tbc_categories"><code>tbc_categories</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/03_trace_categories.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbc_categories_delete</code></td><td><a href="#tbc_categories"><code>tbc_categories</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/03_trace_categories.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_products_categories_insert</code></td><td><a href="#tbd_products_categories"><code>tbd_products_categories</code></a></td><td>AFTER INSERT</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/03_trace_categories.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_products_categories_update</code></td><td><a href="#tbd_products_categories"><code>tbd_products_categories</code></a></td><td>AFTER UPDATE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/03_trace_categories.sql">SQL fuente</a></td></tr><tr><td><code>audit_tbd_products_categories_delete</code></td><td><a href="#tbd_products_categories"><code>tbd_products_categories</code></a></td><td>AFTER DELETE</td><td><a href="https://github.com/Jael240784/Practicas_BDN_240784/blob/main/Practica03/scripts/03_trace_categories.sql">SQL fuente</a></td></tr></tbody></table></div></section></main></div>
+<script>
+const tableLinks = [...document.querySelectorAll('.catalog-group nav a')];
+function markTable() {
+  for (const link of tableLinks) {
+    if (link.hash === location.hash) {
+      link.setAttribute('aria-current', 'location');
+      link.closest('details').open = true;
+    }
+    else link.removeAttribute('aria-current');
+  }
+}
+window.addEventListener('hashchange', markTable);
+markTable();
+const filter = document.querySelector('#filter');
+const entities = Array.from(document.querySelectorAll('.entity'), element => ({
+  element, text: element.textContent.toLowerCase()
+}));
+function update() {
+  const query = filter.value.trim().toLowerCase();
+  let count = 0;
+  for (const {element, text} of entities) {
+    element.hidden = !text.includes(query);
+    if (!element.hidden) count++;
+  }
+  document.querySelector('#matches').textContent = count
+    ? count + (count === 1 ? ' tabla encontrada' : ' tablas encontradas')
+    : 'Sin coincidencias. Prueba otro nombre o tipo.';
+}
+document.querySelector('.lookup').hidden = false;
+filter.addEventListener('input', update);
+window.addEventListener('hashchange', () => {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.hidden) { filter.value = ''; update(); target.scrollIntoView(); }
+});
+document.querySelector('#clear').addEventListener('click', () => { filter.value = ''; update(); filter.focus(); });
+update();
+</script>
+<script src="conteos.js" defer></script></body></html>
+
