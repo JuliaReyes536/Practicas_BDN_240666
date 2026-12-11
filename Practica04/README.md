@@ -1,6 +1,6 @@
 # Práctica 04 · Simulación de compras y transacciones
 
-[Inicio del repositorio](../README.md) / **Simulación de compras**
+[Inicio del repositorio](../readme.md) / **Simulación de compras**
 
 > **Entrega** · Cinco escenarios de compra, resultados por pedido y consultas de auditoría.
 
@@ -89,5 +89,6 @@ Las cifras del repositorio describen los scripts versionados. Guarda la salida d
 | Cancelación y reembolso | `tb_cancellations`, `tb_refunds` |
 | Actor de la operación | `tb_logs`, filtrada por la conexión `AppWeb` |
 
-[Explorar el atlas publicado](https://juliareyes536.github.io/Practicas_BDN_240666/Practica04/) · [Regresar a la portada](../README.md)
+[Explorar el atlas publicado](https://juliareyes536.github.io/Practicas_BDN_240666/Practica04/) · [Regresar a la portada](../readme.md)
+
 
