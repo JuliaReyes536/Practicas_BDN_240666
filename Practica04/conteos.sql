@@ -1,4 +1,4 @@
--- Ejecutar en la instancia MySQL de Adrián con acceso SELECT. Guardar el único valor JSON como conteos.json.
+-- Ejecutar en la instancia MySQL de Luis David Cruz Flores con acceso SELECT. Guardar el único valor JSON como conteos.json.
 START TRANSACTION WITH CONSISTENT SNAPSHOT, READ ONLY;
 SELECT JSON_OBJECT('capturado_utc', DATE_FORMAT(UTC_TIMESTAMP(), '%Y-%m-%d %H:%i:%s'), 'filas', JSON_OBJECTAGG(tabla, filas))
 FROM (
