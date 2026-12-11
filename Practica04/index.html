@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Resultados de la Práctica 04: simulación de compras, pagos, envíos y auditoría en MySQL.">
+  <title>Práctica 04 · Simulación de compras | 240666</title>
+  <link rel="stylesheet" href="atlas.css">
+  <style>
+    .case-grid article{display:grid;gap:.35rem;background:var(--surface);border:1px solid var(--line);border-radius:.75rem;padding:1.15rem}
+    .case-grid article h3{margin:.2rem 0;color:var(--text)}
+    .case-grid article p{margin:.2rem 0;color:var(--muted)}
+    .case-grid article .order{font-size:.78rem;letter-spacing:.08em;font-weight:750;color:var(--accent)}
+    .case-grid article a{font-weight:650}
+    .content-section{margin-block:2.5rem}
+    .content-section>p{max-width:72ch;color:var(--muted)}
+    .audit-note{border-left:4px solid var(--accent);background:var(--surface);padding:1rem 1.2rem;margin-top:1rem}
+    .top nav a{text-decoration:none;font-weight:650}
+    @media(max-width:42rem){.bar nav{gap:.6rem;font-size:.9rem}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="top">
+    <div class="shell bar">
+      <a class="brand" href="https://juliareyes536.github.io/Practicas_BDN_240666/">240666 <span>· Bases de Datos</span></a>
+      <nav aria-label="Navegación principal">
+        <a href="#casos">Casos</a>
+        <a href="#auditoria">Auditoría</a>
+        <a href="https://github.com/JuliaReyes536/Practicas_BDN_240666/tree/main/Practica04">Archivos SQL ↗</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenido" class="shell">
+    <section class="hero" id="resumen">
+      <div>
+        <div class="eyebrow">BASES DE DATOS EN LA NUBE · PRÁCTICA 04</div>
+        <h1>Simulación de compras y transacciones</h1>
+        <p>Recorrido por cinco escenarios de compra en MySQL. Cada caso relaciona el pedido con sus pagos, entregas, cancelaciones y registros de auditoría.</p>
+        <div class="actions">
+          <a class="primary" href="#casos">Explorar resultados</a>
+          <a href="https://github.com/JuliaReyes536/Practicas_BDN_240666/blob/main/Practica04/README.md">Guía de ejecución ↗</a>
+        </div>
+      </div>
+      <dl class="stats">
+        <div><dt>Casos documentados</dt><dd>05</dd></div>
+        <div><dt>Pedidos oficiales</dt><dd>2, 3, 5, 6, 7</dd></div>
+        <div><dt>Triggers en los scripts</dt><dd>72</dd></div>
+        <div><dt>Tablas auditadas</dt><dd>24</dd></div>
+      </dl>
+    </section>
+
+    <section id="casos" class="content-section">
+      <div class="eyebrow">RESULTADOS REGISTRADOS</div>
+      <h2>Casos de compra</h2>
+      <p>Los pedidos indicados corresponden a las ejecuciones oficiales documentadas. Abre los scripts de instalación o ejecución para revisar cada flujo.</p>
+      <div class="cards case-grid">
+        <article>
+          <div class="order">CASO 01 · PEDIDO 2</div>
+          <h3>Compra con débito</h3>
+          <p>Cinco productos, transacción autorizada y entrega registrada.</p>
+          <a href="https://github.com/JuliaReyes536/Practicas_BDN_240666/blob/main/Practica04/scripts/01_case1.sql">Procedimiento</a>
+          <a href="https://github.com/JuliaReyes536/Practicas_BDN_240666/blob/main/Practica04/scripts/03_run_case1.sql">Ejecución ↗</a>
+        </article>
+        <article>
+          <div class="order">CASO 02 · PEDIDO 3</div>
+          <h3>Crédito en seis cuotas</h3>
+          <p>Cinco cuotas autorizadas, un intento rechazado y reposición entregada.</p>
+          <a href="https://github.com/JuliaReyes536/Practicas_BDN_240666/blob/main/Practica04/scripts/04_case2.sql">Procedimiento y ejecución ↗</a>
+        </article>
+        <article>
+          <div class="order">CASO 03 · PEDIDO 5</div>
+          <h3>Cancelación parcial</h3>
+          <p>Reembolso de $2,807.80 y entrega de los productos restantes.</p>
+          <a href="https://github.com/JuliaReyes536/Practicas_BDN_240666/blob/main/Practica04/scripts/06_case3.sql">Procedimiento y ejecución ↗</a>
+        </article>
+        <article>
+          <div class="order">CASO 04 · PEDIDO 6</div>
+          <h3>SPEI y recolección</h3>
+          <p>Tras un intento de entrega fallido, el pedido se resolvió mediante recolección.</p>
+          <a href="https://github.com/JuliaReyes536/Practicas_BDN_240666/blob/main/Practica04/scripts/08_case4.sql">Procedimiento y ejecución ↗</a>
+        </article>
+        <article>
+          <div class="order">CASO 05 · PEDIDO 7</div>
+          <h3>Inventario insuficiente</h3>
+          <p>Pedido cancelado, cupón reactivado y ausencia de cobro.</p>
+          <a href="https://github.com/JuliaReyes536/Practicas_BDN_240666/blob/main/Practica04/scripts/10_case5.sql">Procedimiento y ejecución ↗</a>
+        </article>
+      </div>
+      <p><a href="https://github.com/JuliaReyes536/Practicas_BDN_240666/blob/main/Practica04/queries/verify_cases.sql">Abrir consultas de verificación de los pedidos ↗</a></p>
+    </section>
+
+    <section id="auditoria" class="content-section">
+      <div class="eyebrow">TRAZABILIDAD</div>
+      <h2>Ruta de auditoría</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Parte del flujo</th><th>Tablas principales</th></tr></thead>
+          <tbody>
+            <tr><td>Orden y productos</td><td><code>tb_buyer_orders</code>, <code>tbd_order_items</code></td></tr>
+            <tr><td>Pago y eventos</td><td><code>tb_payments</code>, <code>tb_payment_transactions</code></td></tr>
+            <tr><td>Entrega y devolución</td><td><code>tb_shipments</code>, <code>tb_returns</code></td></tr>
+            <tr><td>Cancelación y reembolso</td><td><code>tb_cancellations</code>, <code>tb_refunds</code></td></tr>
+            <tr><td>Actor de la operación</td><td><code>tb_logs</code>, conexión <code>AppWeb</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="audit-note">
+        <strong>Verificación del esquema.</strong> Los scripts declaran 72 triggers: operaciones <code>INSERT</code>, <code>UPDATE</code> y <code>DELETE</code> sobre 24 tablas. <code>tb_logs</code> recibe los registros y queda fuera de ese requisito. Las cifras describen los scripts versionados; la salida de las consultas permite comprobar lo instalado en MySQL.
+      </div>
+      <p><a href="https://github.com/JuliaReyes536/Practicas_BDN_240666/blob/main/Practica04/queries/verify_audit_coverage.sql">Consultar cobertura de auditoría ↗</a></p>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <a href="https://juliareyes536.github.io/Practicas_BDN_240666/">Volver a la página principal</a>
+    <span> · Práctica 04 · MySQL · Repositorio 240666</span>
+  </footer>
+</body>
+</html>
