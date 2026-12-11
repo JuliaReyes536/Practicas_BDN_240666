@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas MySQL · Luis David Cruz Flores</title>
+<link rel="stylesheet" href="atlas.css?v=e31188f">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="shell catalog-layout atlas-home"><aside class="catalog-side"><div class="atlas-sidebar-head"><a class="atlas-wordmark" href="index.html">BDN<span>.</span></a><span>Atlas MySQL</span><p><strong>db_test</strong><small>Luis David Cruz Flores · 240666</small></p></div><nav class="atlas-sections" aria-label="Secciones del atlas"><a href="index.html" aria-current="page">Visión general</a><a href="index.html#tablas">Tablas y registros</a><a href="diccionario.html">Diccionario</a><a href="index.html#modelos">Modelo relacional</a><a href="diccionario.html#triggers">Triggers</a><a href="index.html#casos">Casos de prueba</a></nav></aside><main class="catalog-main" id="contenido">
+<section class="hero atlas-intro" aria-labelledby="titulo">
+<div><p class="eyebrow">LABORATORIO MYSQL · PRÁCTICAS 03 Y 04</p>
+<h1 id="titulo">Atlas de <code>db_test</code></h1>
+<p>Consulta el esquema de comercio, explora las relaciones y comprueba cómo se auditan los cinco casos de compra.</p></div>
+<div class="actions"><a class="primary" href="#modelos">Explorar modelo</a><a href="diccionario.html">Abrir diccionario ↗</a></div>
+</section>
+<nav class="atlas-metrics" aria-label="Resumen del esquema">
+<a href="#tablas"><strong>25</strong><span>Tablas documentadas</span></a>
+<a href="diccionario.html#triggers"><strong>72</strong><span>Triggers declarados</span></a>
+<a href="#modelos"><strong>6</strong><span>Dominios del modelo</span></a>
+<a href="#casos"><strong>5</strong><span>Casos de compra</span></a>
+</nav>
+<section id="tablas" class="atlas-panel"><div class="inventory-head"><h2>Tablas y registros</h2><label>Buscar tabla <input id="table-search" type="search" placeholder="Ej. tb_payments" autocomplete="off"></label></div><p><span id="snapshot-status">Conteos pendientes de una captura verificada.</span> <a href="conteos.sql">Consultar en MySQL</a></p><p id="table-results" role="status" hidden></p><div class="inventory"><details class="inventory-group" open><summary>Identidad <span>3 tablas</span></summary><ul><li><a href="diccionario.html#tb_users"><code>tb_users</code></a><span data-row-count="tb_users">Sin conteo</span></li><li><a href="diccionario.html#tb_people"><code>tb_people</code></a><span data-row-count="tb_people">Sin conteo</span></li><li><a href="diccionario.html#tb_logs"><code>tb_logs</code></a><span data-row-count="tb_logs">Sin conteo</span></li></ul></details>
+<details class="inventory-group" open><summary>Catálogo <span>5 tablas</span></summary><ul><li><a href="diccionario.html#tb_products"><code>tb_products</code></a><span data-row-count="tb_products">Sin conteo</span></li><li><a href="diccionario.html#tbc_categories"><code>tbc_categories</code></a><span data-row-count="tbc_categories">Sin conteo</span></li><li><a href="diccionario.html#tbd_products_categories"><code>tbd_products_categories</code></a><span data-row-count="tbd_products_categories">Sin conteo</span></li><li><a href="diccionario.html#tbd_products_users_providers"><code>tbd_products_users_providers</code></a><span data-row-count="tbd_products_users_providers">Sin conteo</span></li><li><a href="diccionario.html#tbd_users_wishlist_products"><code>tbd_users_wishlist_products</code></a><span data-row-count="tbd_users_wishlist_products">Sin conteo</span></li></ul></details>
+<details class="inventory-group" open><summary>Compra <span>4 tablas</span></summary><ul><li><a href="diccionario.html#tb_carts"><code>tb_carts</code></a><span data-row-count="tb_carts">Sin conteo</span></li><li><a href="diccionario.html#tbd_carts_items"><code>tbd_carts_items</code></a><span data-row-count="tbd_carts_items">Sin conteo</span></li><li><a href="diccionario.html#tb_buyer_orders"><code>tb_buyer_orders</code></a><span data-row-count="tb_buyer_orders">Sin conteo</span></li><li><a href="diccionario.html#tbd_order_items"><code>tbd_order_items</code></a><span data-row-count="tbd_order_items">Sin conteo</span></li></ul></details>
+<details class="inventory-group" open><summary>Pagos <span>5 tablas</span></summary><ul><li><a href="diccionario.html#tbc_payment_methods_types"><code>tbc_payment_methods_types</code></a><span data-row-count="tbc_payment_methods_types">Sin conteo</span></li><li><a href="diccionario.html#tbd_user_payment_methods"><code>tbd_user_payment_methods</code></a><span data-row-count="tbd_user_payment_methods">Sin conteo</span></li><li><a href="diccionario.html#tb_payment_methods"><code>tb_payment_methods</code></a><span data-row-count="tb_payment_methods">Sin conteo</span></li><li><a href="diccionario.html#tb_payments"><code>tb_payments</code></a><span data-row-count="tb_payments">Sin conteo</span></li><li><a href="diccionario.html#tb_payment_transactions"><code>tb_payment_transactions</code></a><span data-row-count="tb_payment_transactions">Sin conteo</span></li></ul></details>
+<details class="inventory-group" open><summary>Entrega <span>3 tablas</span></summary><ul><li><a href="diccionario.html#tb_user_addresses"><code>tb_user_addresses</code></a><span data-row-count="tb_user_addresses">Sin conteo</span></li><li><a href="diccionario.html#tbd_address_components"><code>tbd_address_components</code></a><span data-row-count="tbd_address_components">Sin conteo</span></li><li><a href="diccionario.html#tb_shipments"><code>tb_shipments</code></a><span data-row-count="tb_shipments">Sin conteo</span></li></ul></details>
+<details class="inventory-group" open><summary>Posventa <span>5 tablas</span></summary><ul><li><a href="diccionario.html#tb_cancellations"><code>tb_cancellations</code></a><span data-row-count="tb_cancellations">Sin conteo</span></li><li><a href="diccionario.html#tbd_cancellation_items"><code>tbd_cancellation_items</code></a><span data-row-count="tbd_cancellation_items">Sin conteo</span></li><li><a href="diccionario.html#tb_returns"><code>tb_returns</code></a><span data-row-count="tb_returns">Sin conteo</span></li><li><a href="diccionario.html#tbd_return_items"><code>tbd_return_items</code></a><span data-row-count="tbd_return_items">Sin conteo</span></li><li><a href="diccionario.html#tb_refunds"><code>tb_refunds</code></a><span data-row-count="tb_refunds">Sin conteo</span></li></ul></details></div></section>
+<section id="modelos" class="atlas-panel"><h2>Modelos por dominio</h2><p>Abre un dominio para leer sus tablas a mayor escala. En el diccionario puedes buscar sus columnas y consultar la tabla referenciada.</p>
+<form class="model-controls"><label for="model-select">Dominio</label><select id="model-select"><option value="identidad.html">Identidad y auditoría</option><option value="catalogo.html">Catálogo</option><option value="compra.html" selected>Compra</option><option value="pagos.html">Pagos</option><option value="entrega.html">Entrega</option><option value="posventa.html">Posventa</option></select><a id="model-open" href="compra.html">Abrir visor completo ↗</a><a href="mere.html">Mapa general ↗</a></form><iframe class="model-frame" id="model-frame" title="Modelo relacional Archify" src="compra.html" loading="lazy"></iframe></section>
+<section id="casos" class="atlas-panel"><h2>Casos de prueba</h2>
+<div class="table-wrap"><table><thead><tr><th>Escenario</th><th>Pedido</th><th>Resultado registrado</th></tr></thead><tbody>
+<tr><td>Compra con débito</td><td>2</td><td>Cinco productos, autorización y entrega.</td></tr>
+<tr><td>Crédito en seis cuotas</td><td>3</td><td>Cinco autorizaciones, un rechazo y reenvío del producto.</td></tr>
+<tr><td>Cancelación parcial</td><td>5</td><td>Reembolso de $2,807.80 y entrega del resto.</td></tr>
+<tr><td>SPEI y recolección</td><td>6</td><td>Recolección después del intento de entrega fallido.</td></tr>
+<tr><td>Inventario insuficiente</td><td>7</td><td>Pedido cancelado, cupón reactivado y sin cobro.</td></tr>
+</tbody></table></div>
+<p><a href="https://github.com/JuliaReyes536/Practicas_BDN_240666/blob/main/Practica04/README.md">Ver guía de ejecución y evidencia ↗</a></p>
+</section>
+</main></div>
+<footer class="shell footer">Luis David Cruz Flores · Matrícula 240666 · Ingeniería en Tecnologías de la Información e Innovación Digital (ITTID) · Universidad Tecnológica de Xicotepec de Juárez · Grupo 7A · <a href="https://github.com/JuliaReyes536/Practicas_BDN_240666">Repositorio del laboratorio</a></footer>
+<script src="conteos.js" defer></script><script src="modelos.js?v=e31188f" defer></script></body></html>
