@@ -12,3 +12,8 @@ Periodo: Septiembre - Diciembre 2026
 |---|---|---|---|---|
 |1.|Metodología de Evaluación de la Materia| Transcribir en libreta y comprender la metodología y fechas de evaluación de la asignatura| 5| 🟢 Conlcuida |
 |2.|Conexiones Remotas para Bases de Datos SQL| Crear y administrar usuarios y privilegios para conexiones desde internet o redes locales|60 |🟢 Conlcuida|
+
+### Práctica 04 · Simulación de compras
+
+[Consultar la guía y los scripts](Practica04/README.md) · [Abrir la página de resultados](https://juliareyes536.github.io/Practicas_BDN_240666/Practica04/)
+
