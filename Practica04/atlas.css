@@ -125,6 +125,7 @@ a{transition:color .16s ease}
 .bar{min-height:4.4rem}
 .brand{letter-spacing:-.025em}
 .hero{position:relative;overflow:hidden;background:linear-gradient(128deg,#29251f 0%,#594036 60%,#954a37 100%);border:1px solid rgba(230,165,130,.34);border-radius:1.35rem;box-shadow:0 20px 48px rgba(72,43,31,.17)}
+.atlas-home .hero{background:linear-gradient(128deg,#29251f 0%,#594036 60%,#954a37 100%);border:1px solid rgba(230,165,130,.34);box-shadow:0 20px 48px rgba(72,43,31,.17)}
 .hero::after{content:"";position:absolute;width:24rem;height:24rem;right:-8rem;top:-13rem;border:1px solid rgba(255,230,210,.22);border-radius:50%;box-shadow:0 0 0 2.5rem rgba(255,230,210,.04),0 0 0 5rem rgba(255,230,210,.035);pointer-events:none}
 .hero>*{position:relative;z-index:1}
 .hero p{color:#f0dfd2}
